@@ -1,1 +1,1841 @@
-xxx
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<div id="u7app">
+<style>
+/*<![CDATA[*/
+#u7app {
+  --u7-primary: #0f766e;
+  --u7-primary-dark: #115e59;
+  --u7-secondary: #0369a1;
+  --u7-accent: #d97706;
+  --u7-bg: #f8fafc;
+  --u7-card: #ffffff;
+  --u7-text: #1e293b;
+  --u7-muted: #64748b;
+  --u7-border: #cbd5e1;
+  --u7-ok: #15803d;
+  --u7-err: #b91c1c;
+  font-family: 'Sarabun', sans-serif;
+  color: var(--u7-text);
+  background: var(--u7-bg);
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--u7-border);
+  max-width: 1020px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  line-height: 1.65;
+}
+#u7app *, #u7app *::before, #u7app *::after {
+  box-sizing: border-box;
+}
+#u7app h1, #u7app h2, #u7app h3, #u7app h4 {
+  font-family: 'Sarabun', sans-serif;
+  margin-top: 0;
+  color: var(--u7-primary-dark);
+}
+#u7app button, #u7app input, #u7app select {
+  font-family: 'Sarabun', sans-serif;
+}
+.u7-header {
+  background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+  color: #ffffff;
+  padding: 20px 24px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.u7-header h1 {
+  color: #ffffff;
+  font-size: 1.55rem;
+  margin-bottom: 4px;
+}
+.u7-header p {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+.u7-bgm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #e2e8f0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+}
+.u7-bgm-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.u7-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 0.94rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.u7-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.u7-btn-primary {
+  background: var(--u7-primary);
+  color: #fff;
+}
+.u7-btn-primary:hover:not(:disabled) {
+  background: var(--u7-primary-dark);
+}
+.u7-btn-secondary {
+  background: var(--u7-secondary);
+  color: #fff;
+}
+.u7-btn-secondary:hover:not(:disabled) {
+  background: #075985;
+}
+.u7-btn-accent {
+  background: var(--u7-accent);
+  color: #fff;
+}
+.u7-btn-outline {
+  background: #fff;
+  color: var(--u7-text);
+  border: 1px solid var(--u7-border);
+}
+.u7-btn-outline:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+.u7-btn-sm {
+  padding: 5px 10px;
+  font-size: 0.85rem;
+}
+.u7-gate-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+@media (max-width: 720px) {
+  .u7-gate-nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.u7-gate-tab {
+  background: #fff;
+  border: 2px solid var(--u7-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.u7-gate-tab.active {
+  border-color: var(--u7-primary);
+  background: #f0fdfa;
+}
+.u7-gate-tab.done {
+  border-color: var(--u7-ok);
+  background: #f0fdf4;
+}
+.u7-gate-tab.locked {
+  background: #f1f5f9;
+  color: var(--u7-muted);
+}
+.u7-gate-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: block;
+}
+.u7-gate-status {
+  font-size: 0.8rem;
+  display: block;
+  margin-top: 2px;
+}
+.u7-mode-switch {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--u7-border);
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+.u7-card {
+  background: var(--u7-card);
+  border: 1px solid var(--u7-border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.u7-page-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #f1f5f9;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+.u7-page-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.u7-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--u7-border);
+  background: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.u7-dot.active {
+  background: var(--u7-primary);
+  color: #fff;
+  border-color: var(--u7-primary);
+}
+.u7-dot.visited {
+  background: #ccfbf1;
+  border-color: #14b8a6;
+}
+.u7-audio-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+.u7-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.94rem;
+}
+.u7-table th, .u7-table td {
+  border: 1px solid var(--u7-border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.u7-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+.u7-vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 10px;
+}
+.u7-vocab-item {
+  border: 1px solid var(--u7-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fafafa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.u7-svg-scene {
+  width: 100%;
+  max-width: 560px;
+  border-radius: 10px;
+  border: 1px solid var(--u7-border);
+  background: #f8fafc;
+  display: block;
+  margin: 10px auto;
+}
+.u7-hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #1e293b;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.u7-q-card {
+  border: 1px solid var(--u7-border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: #fff;
+}
+.u7-opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  margin: 6px 0;
+  border: 1px solid var(--u7-border);
+  border-radius: 8px;
+  background: #f8fafc;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.u7-opt:hover:not(:disabled) {
+  background: #e0f2fe;
+  border-color: #38bdf8;
+}
+.u7-opt.selected {
+  background: #ccfbf1;
+  border-color: #0f766e;
+  font-weight: 600;
+}
+.u7-opt.correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+  font-weight: 700;
+}
+.u7-opt.wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+.u7-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+@media (max-width: 600px) {
+  .u7-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+.u7-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--u7-border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+.u7-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.u7-badge-info { background: #e0f2fe; color: #0369a1; }
+.u7-badge-warn { background: #fef3c7; color: #92400e; }
+.u7-badge-ok { background: #dcfce7; color: #166534; }
+.u7-dash-bar {
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.u7-dash-fill {
+  height: 100%;
+  background: var(--u7-primary);
+}
+.u7-encourage-box {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 1px solid #f59e0b;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+/*]]>*/
+</style>
+
+  <div class="u7-header" id="u7TopMenu">
+    <h1>หน่วยที่ 7 สิ่งต่างๆ รอบตัว (Objek Sekeliling)</h1>
+    <p>รายวิชา 11-034-104 การใช้ภาษามลายูในชีวิตประจำวัน (Malay for Daily Life) · 3 หน่วยกิต</p>
+  </div>
+
+  <div class="u7-bgm-bar">
+    <div><strong>🎵 เพลงบรรเลงประกอบการเรียน (Backsound)</strong></div>
+    <div class="u7-bgm-controls">
+      <audio id="u7BgmAudio" src="https://streams.radio.co/sd1bcd1376/listen#.mp3" loop="loop" preload="none"></audio>
+      <button type="button" class="u7-btn u7-btn-outline u7-btn-sm" id="u7BgmToggle">▶ เปิดเพลง</button>
+      <label for="u7BgmVol">ระดับเสียง:</label>
+      <input type="range" id="u7BgmVol" min="0" max="1" step="0.05" value="0.3" />
+    </div>
+  </div>
+
+  <div class="u7-gate-nav" id="u7GateNav"></div>
+
+  <div class="u7-mode-switch">
+    <button type="button" class="u7-btn u7-btn-outline" id="u7BtnSwitchStudy">📖 เรียนด้วยตนเอง (20 หน้า)</button>
+    <button type="button" class="u7-btn u7-btn-outline" id="u7BtnSwitchQuiz">📝 ทดสอบแบบโต้ตอบ (20 ข้อ)</button>
+  </div>
+
+  <div id="u7MainView"></div>
+
+<script>
+/*<![CDATA[*/
+(function() {
+  var LESSON = "\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48 7 \u0e2a\u0e34\u0e48\u0e07\u0e15\u0e48\u0e32\u0e07\u0e46 \u0e23\u0e2d\u0e1a\u0e15\u0e31\u0e27 (Objek Sekeliling)";
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWBNLPn9xLHIc_yH5KxICZxE_OqO2h5YS_Ad_ToVE6s7zMOIB6xg3-qpmA736-sOWA/exec";
+  var U7_PREFIX = "u7_gate_v1_";
+  var U7_LAST_USER_KEY = "u7_last_student_v1";
+
+  var state = {
+    sid: "",
+    fullName: "",
+    activeStage: "Pre-test",
+    currentPage: 1,
+    totalPages: 20,
+    studyTimer: null,
+    studySeconds: 0,
+    ttsVol: 1.0,
+    ttsQueueTimer: null,
+    quizQuestions: [],
+    quizIndex: 0,
+    quizAnswers: {},
+    quizStartTime: 0,
+    quizActive: false,
+    quizSubmitted: false,
+    quizLastResult: null,
+    hearts: 5,
+    coins: 0,
+    streak: 0,
+    difficultyTier: 1,
+    bgmPlaying: false
+  };
+
+  function u7Esc(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function u7GetLastUser() {
+    try {
+      var raw = localStorage.getItem(U7_LAST_USER_KEY);
+      return raw ? JSON.parse(raw) : { id: "", name: "" };
+    } catch (e) {
+      return { id: "", name: "" };
+    }
+  }
+
+  function u7GenPass6(sid) {
+    var seed = (sid || "U7") + "_OBJ7_2026";
+    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+    var hash = 0;
+    for (var i = 0; i < seed.length; i++) {
+      hash = ((hash << 5) - hash) + seed.charCodeAt(i);
+      hash |= 0;
+    }
+    var out = "";
+    var v = Math.abs(hash) + 24681;
+    for (var j = 0; j < 6; j++) {
+      v = (v * 1103515245 + 12345) & 0x7fffffff;
+      out += chars.charAt(v % chars.length);
+    }
+    return out;
+  }
+
+  function u7GetProgress(sid) {
+    var def = {
+      preDone: false,
+      preScore: 0,
+      preWrong: [],
+      studyDone: false,
+      studySec: 0,
+      visited: {},
+      practiceDone: false,
+      practiceScore: 0,
+      postUnlocked: false,
+      postDone: false,
+      postScore: 0,
+      postPass: u7GenPass6(sid),
+      attempts: { "Pre-test": 0, "Self-study": 0, "Practice": 0, "Post-test": 0 }
+    };
+    if (!sid) return def;
+    try {
+      var raw = localStorage.getItem(U7_PREFIX + sid);
+      if (!raw) return def;
+      var parsed = JSON.parse(raw);
+      for (var k in def) {
+        if (parsed[k] === undefined) parsed[k] = def[k];
+      }
+      if (!parsed.postPass) parsed.postPass = u7GenPass6(sid);
+      return parsed;
+    } catch (e) {
+      return def;
+    }
+  }
+
+  function u7SaveProgress(sid, fullName, prog) {
+    if (!sid) return;
+    try {
+      localStorage.setItem(U7_PREFIX + sid, JSON.stringify(prog));
+      localStorage.setItem(U7_LAST_USER_KEY, JSON.stringify({ id: sid, name: fullName }));
+    } catch (e) {}
+  }
+
+  function speak(text, volOverride) {
+    try {
+      if (!("speechSynthesis" in window)) return;
+      clearTimeout(state.ttsQueueTimer);
+      window.speechSynthesis.cancel();
+      var utt = new SpeechSynthesisUtterance(text);
+      utt.lang = "ms-MY";
+      utt.rate = 0.92;
+      utt.volume = typeof volOverride === "number" ? volOverride : state.ttsVol;
+      window.speechSynthesis.speak(utt);
+    } catch (e) {}
+  }
+
+  function stopSpeak() {
+    try {
+      clearTimeout(state.ttsQueueTimer);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    } catch (e) {}
+  }
+
+  function speakWordList(wordsArr) {
+    stopSpeak();
+    if (!wordsArr || !wordsArr.length) return;
+    var idx = 0;
+    function nextWord() {
+      if (idx >= wordsArr.length) return;
+      try {
+        var utt = new SpeechSynthesisUtterance(wordsArr[idx]);
+        utt.lang = "ms-MY";
+        utt.rate = 0.9;
+        utt.volume = state.ttsVol;
+        utt.onend = function() {
+          idx++;
+          state.ttsQueueTimer = setTimeout(nextWord, 350);
+        };
+        window.speechSynthesis.speak(utt);
+      } catch (e) {}
+    }
+    nextWord();
+  }
+
+  function runClip(text) {
+    speak(text, state.ttsVol);
+  }
+
+  function u7DownloadReport(filename, htmlBody) {
+    var docHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>" + u7Esc(filename) + "</title></head><body style='font-family:Sarabun,sans-serif;padding:24px;line-height:1.65;'>" + htmlBody + "</body></html>";
+    var blob = new Blob(["\ufeff", docHtml], { type: "application/msword;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename.replace(/[^a-zA-Z0-9\u0e00-\u0e7f_-]/g, "_") + ".doc";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function u7SendToSheets(payload) {
+    if (!SCRIPT_URL || SCRIPT_URL.indexOf("REPLACE_WITH") !== -1) return;
+    try {
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {}
+  }
+
+  function u7DeviceType() {
+    return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
+  }
+
+  function u7StartStudyTimer(sid) {
+    var p = u7GetProgress(sid);
+    state.studySeconds = p.studySec || 0;
+    clearInterval(state.studyTimer);
+    state.studyTimer = setInterval(function() {
+      if (!document.hidden && state.activeStage === "Self-study") {
+        state.studySeconds++;
+        var el = document.getElementById("u7StudyClock");
+        if (el) {
+          var m = Math.floor(state.studySeconds / 60);
+          var s = state.studySeconds % 60;
+          el.textContent = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+        }
+        if (state.studySeconds % 10 === 0 && state.sid) {
+          var curP = u7GetProgress(state.sid);
+          curP.studySec = state.studySeconds;
+          u7SaveProgress(state.sid, state.fullName, curP);
+        }
+      }
+    }, 1000);
+  }
+
+  function u7StopStudyTimer() {
+    clearInterval(state.studyTimer);
+  }
+
+  var VOCAB_30 = [
+    { m: "almari", t: "\u0e15\u0e39\u0e49\u0e40\u0e2a\u0e37\u0e49\u0e2d\u0e1c\u0e49\u0e32 / \u0e15\u0e39\u0e49\u0e40\u0e01\u0e47\u0e1a\u0e02\u0e2d\u0e07", p: "kata nama am" },
+    { m: "bantal", t: "\u0e2b\u0e21\u0e2d\u0e19", p: "kata nama am" },
+    { m: "beg", t: "\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32", p: "kata nama am" },
+    { m: "buku", t: "\u0e2b\u0e19\u0e31\u0e07\u0e2a\u0e37\u0e2d", p: "kata nama am" },
+    { m: "cawan", t: "\u0e16\u0e49\u0e27\u0e22 / \u0e41\u0e01\u0e49\u0e27\u0e21\u0e35\u0e2b\u0e39", p: "kata nama am" },
+    { m: "cermin", t: "\u0e01\u0e23\u0e30\u0e08\u0e01\u0e40\u0e07\u0e32", p: "kata nama am" },
+    { m: "dinding", t: "\u0e1c\u0e19\u0e31\u0e07 / \u0e01\u0e33\u0e41\u0e1e\u0e07", p: "kata nama am" },
+    { m: "dompet", t: "\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e2a\u0e15\u0e32\u0e07\u0e04\u0e4c", p: "kata nama am" },
+    { m: "gambar", t: "\u0e23\u0e39\u0e1b\u0e20\u0e32\u0e1e", p: "kata nama am" },
+    { m: "jam tangan", t: "\u0e19\u0e32\u0e2c\u0e34\u0e01\u0e32\u0e02\u0e49\u0e2d\u0e21\u0e37\u0e2d", p: "frasa nama" },
+    { m: "katil", t: "\u0e40\u0e15\u0e35\u0e22\u0e07\u0e19\u0e2d\u0e19", p: "kata nama am" },
+    { m: "kerusi", t: "\u0e40\u0e01\u0e49\u0e32\u0e2d\u0e35\u0e49", p: "kata nama am" },
+    { m: "komputer riba", t: "\u0e04\u0e2d\u0e21\u0e1e\u0e34\u0e27\u0e40\u0e15\u0e2d\u0e23\u0e4c\u0e1e\u0e01\u0e1e\u0e32 (\u0e42\u0e19\u0e49\u0e15\u0e1a\u0e38\u0e4a\u0e01)", p: "frasa nama" },
+    { m: "kunci", t: "\u0e01\u0e38\u0e0d\u0e41\u0e08", p: "kata nama am" },
+    { m: "lampu", t: "\u0e42\u0e04\u0e21\u0e44\u0e1f / \u0e2b\u0e25\u0e2d\u0e14\u0e44\u0e1f", p: "kata nama am" },
+    { m: "lantai", t: "\u0e1e\u0e37\u0e49\u0e19\u0e2b\u0e49\u0e2d\u0e07", p: "kata nama am" },
+    { m: "meja", t: "\u0e42\u0e15\u0e4a\u0e30", p: "kata nama am" },
+    { m: "papan putih", t: "\u0e01\u0e23\u0e30\u0e14\u0e32\u0e19\u0e44\u0e27\u0e17\u0e4c\u0e1a\u0e2d\u0e23\u0e4c\u0e14", p: "frasa nama" },
+    { m: "payung", t: "\u0e23\u0e48\u0e21", p: "kata nama am" },
+    { m: "pembaris", t: "\u0e44\u0e21\u0e49\u0e1a\u0e23\u0e23\u0e17\u0e31\u0e14", p: "kata nama am" },
+    { m: "pen", t: "\u0e1b\u0e32\u0e01\u0e01\u0e32", p: "kata nama am" },
+    { m: "pensel", t: "\u0e14\u0e34\u0e19\u0e2a\u0e2d", p: "kata nama am" },
+    { m: "peti sejuk", t: "\u0e15\u0e39\u0e49\u0e40\u0e22\u0e47\u0e19", p: "frasa nama" },
+    { m: "pinggan", t: "\u0e08\u0e32\u0e19", p: "kata nama am" },
+    { m: "pintu", t: "\u0e1b\u0e23\u0e30\u0e15\u0e39", p: "kata nama am" },
+    { m: "selimut", t: "\u0e1c\u0e49\u0e32\u0e2b\u0e48\u0e21", p: "kata nama am" },
+    { m: "sudu", t: "\u0e0a\u0e49\u0e2d\u0e19", p: "kata nama am" },
+    { m: "telefon pintar", t: "\u0e42\u0e17\u0e23\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e21\u0e37\u0e2d\u0e16\u0e37\u0e2d (\u0e2a\u0e21\u0e32\u0e23\u0e4c\u0e17\u0e42\u0e1f\u0e19)", p: "frasa nama" },
+    { m: "tingkap", t: "\u0e2b\u0e19\u0e49\u0e32\u0e15\u0e48\u0e32\u0e07", p: "kata nama am" },
+    { m: "tong sampah", t: "\u0e16\u0e31\u0e07\u0e02\u0e22\u0e30", p: "frasa nama" }
+  ];
+
+  var PHRASES_8 = [
+    { m: "Apakah ini? Ini ialah komputer riba baharu saya.", t: "\u0e19\u0e35\u0e48\u0e04\u0e37\u0e2d\u0e2d\u0e30\u0e44\u0e23? \u0e19\u0e35\u0e48\u0e04\u0e37\u0e2d\u0e04\u0e2d\u0e21\u0e1e\u0e34\u0e27\u0e40\u0e15\u0e2d\u0e23\u0e4c\u0e1e\u0e01\u0e1e\u0e32\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e43\u0e2b\u0e21\u0e48\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19" },
+    { m: "Di manakah kunci rumah saya? Kunci itu ada di atas meja.", t: "\u0e01\u0e38\u0e0d\u0e41\u0e08\u0e1a\u0e49\u0e32\u0e19\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19\u0e2d\u0e22\u0e39\u0e48\u0e17\u0e35\u0e48\u0e44\u0e2b\u0e19? \u0e01\u0e38\u0e0d\u0e41\u0e08\u0e19\u0e31\u0e49\u0e19\u0e2d\u0e22\u0e39\u0e48\u0e1a\u0e19\u0e42\u0e15\u0e4a\u0e30" },
+    { m: "Tolong tutup pintu dan buka tingkap bilik ini.", t: "\u0e01\u0e23\u0e38\u0e13\u0e32\u0e1b\u0e34\u0e14\u0e1b\u0e23\u0e30\u0e15\u0e39\u0e41\u0e25\u0e30\u0e40\u0e1b\u0e34\u0e14\u0e2b\u0e19\u0e49\u0e32\u0e15\u0e48\u0e32\u0e07\u0e2b\u0e49\u0e2d\u0e07\u0e19\u0e35\u0e49" },
+    { m: "Buku rujukan itu berada di dalam beg galas berwarna biru.", t: "\u0e2b\u0e19\u0e31\u0e07\u0e2a\u0e37\u0e2d\u0e2d\u0e49\u0e32\u0e07\u0e2d\u0e34\u0e07\u0e40\u0e25\u0e48\u0e21\u0e19\u0e31\u0e49\u0e19\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e40\u0e1b\u0e49\u0e2a\u0e35\u0e19\u0e49\u0e33\u0e40\u0e07\u0e34\u0e19" },
+    { m: "Berapakah harga sebatang pen dan dua buah buku tulis?", t: "\u0e1b\u0e32\u0e01\u0e01\u0e32\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e14\u0e49\u0e32\u0e21\u0e41\u0e25\u0e30\u0e2a\u0e21\u0e38\u0e14\u0e2a\u0e2d\u0e07\u0e40\u0e25\u0e48\u0e21\u0e23\u0e32\u0e04\u0e32\u0e40\u0e17\u0e48\u0e32\u0e44\u0e23?" },
+    { m: "Sila buang sampah ke dalam tong sampah di luar kelas.", t: "\u0e42\u0e1b\u0e23\u0e14\u0e17\u0e34\u0e49\u0e07\u0e02\u0e22\u0e30\u0e25\u0e07\u0e43\u0e19\u0e16\u0e31\u0e07\u0e02\u0e22\u0e30\u0e19\u0e2d\u0e01\u0e2b\u0e49\u0e2d\u0e07\u0e40\u0e23\u0e35\u0e22\u0e19" },
+    { m: "Jam dinding itu tergantung di antara dua keping gambar keluarga.", t: "\u0e19\u0e32\u0e2c\u0e34\u0e01\u0e32\u0e41\u0e02\u0e27\u0e19\u0e40\u0e23\u0e37\u0e2d\u0e19\u0e19\u0e31\u0e49\u0e19\u0e41\u0e02\u0e27\u0e19\u0e2d\u0e22\u0e39\u0e48\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e23\u0e39\u0e1b\u0e20\u0e32\u0e1e\u0e04\u0e23\u0e2d\u0e1a\u0e04\u0e23\u0e31\u0e27\u0e2a\u0e2d\u0e07\u0e43\u0e1a" },
+    { m: "Saya menggunakan payung apabila hujan turun pada waktu petang.", t: "\u0e09\u0e31\u0e19\u0e43\u0e0a\u0e49\u0e23\u0e48\u0e21\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e1d\u0e19\u0e15\u0e01\u0e43\u0e19\u0e15\u0e2d\u0e19\u0e40\u0e22\u0e47\u0e19" }
+  ];
+
+  var DIALOGUE_1 = {
+    title: "Perbualan 1: Di Dalam Bilik Kuliah (\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22)",
+    malay: "Aiman: Selamat pagi, Siti. Adakah kamu nampak beg sandang saya? Saya meletakkannya di atas kerusi ini tadi.\nSiti: Selamat pagi, Aiman. Cuba kamu lihat di bawah meja pensyarah. Mungkin beg kamu terjatuh di sana.\nAiman: Oh, betul kata kamu! Beg saya ada di bawah meja itu. Nasib baik komputer riba dan buku nota saya masih di dalam beg.\nSiti: Syukurlah. Eh, adakah itu pen baharu kamu di atas papan putih?\nAiman: Bukan, itu pen milik Dr. Farid. Pen saya berwarna hitam dan berada di dalam kotak pensel.\nSiti: Baiklah, mari kita kemas meja dan kerusi sebelum kelas bermula. Tolong hidupkan lampu dan buka tingkap supaya bilik ini lebih terang dan nyaman.\nAiman: Baik, Siti. Saya akan membuka tingkap sekarang.",
+    thai: "\u0e44\u0e2d\u0e21\u0e31\u0e19: \u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e15\u0e2d\u0e19\u0e40\u0e0a\u0e49\u0e32 \u0e0b\u0e35\u0e15\u0e35 \u0e40\u0e18\u0e2d\u0e40\u0e2b\u0e47\u0e19\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e2a\u0e30\u0e1e\u0e32\u0e22\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19\u0e44\u0e2b\u0e21? \u0e40\u0e21\u0e37\u0e48\u0e2d\u0e01\u0e35\u0e49\u0e09\u0e31\u0e19\u0e27\u0e32\u0e07\u0e44\u0e27\u0e49\u0e1a\u0e19\u0e40\u0e01\u0e49\u0e32\u0e2d\u0e35\u0e49\u0e15\u0e31\u0e27\u0e19\u0e35\u0e49\n\u0e0b\u0e35\u0e15\u0e35: \u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e15\u0e2d\u0e19\u0e40\u0e0a\u0e49\u0e32 \u0e44\u0e2d\u0e21\u0e31\u0e19 \u0e25\u0e2d\u0e07\u0e14\u0e39\u0e43\u0e15\u0e49\u0e42\u0e15\u0e4a\u0e30\u0e2d\u0e32\u0e08\u0e32\u0e23\u0e22\u0e4c\u0e2a\u0e34 \u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e02\u0e2d\u0e07\u0e40\u0e18\u0e2d\u0e2d\u0e32\u0e08\u0e08\u0e30\u0e15\u0e01\u0e2d\u0e22\u0e39\u0e48\u0e15\u0e23\u0e07\u0e19\u0e31\u0e49\u0e19\n\u0e44\u0e2d\u0e21\u0e31\u0e19: \u0e42\u0e2d\u0e49 \u0e08\u0e23\u0e34\u0e07\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e17\u0e35\u0e48\u0e40\u0e18\u0e2d\u0e1e\u0e39\u0e14! \u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e09\u0e31\u0e19\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e15\u0e49\u0e42\u0e15\u0e4a\u0e30\u0e15\u0e31\u0e27\u0e19\u0e31\u0e49\u0e19 \u0e42\u0e0a\u0e04\u0e14\u0e35\u0e17\u0e35\u0e48\u0e42\u0e19\u0e49\u0e15\u0e1a\u0e38\u0e4a\u0e01\u0e41\u0e25\u0e30\u0e2a\u0e21\u0e38\u0e14\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19\u0e22\u0e31\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\n\u0e0b\u0e35\u0e15\u0e35: \u0e42\u0e25\u0e48\u0e07\u0e2d\u0e01\u0e44\u0e1b \u0e40\u0e2d\u0e4a\u0e30 \u0e19\u0e31\u0e48\u0e19\u0e1b\u0e32\u0e01\u0e01\u0e32\u0e14\u0e49\u0e32\u0e21\u0e43\u0e2b\u0e21\u0e48\u0e02\u0e2d\u0e07\u0e40\u0e18\u0e2d\u0e1a\u0e19\u0e01\u0e23\u0e30\u0e14\u0e32\u0e19\u0e44\u0e27\u0e17\u0e4c\u0e1a\u0e2d\u0e23\u0e4c\u0e14\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e1b\u0e25\u0e48\u0e32?\n\u0e44\u0e2d\u0e21\u0e31\u0e19: \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48 \u0e19\u0e31\u0e48\u0e19\u0e1b\u0e32\u0e01\u0e01\u0e32\u0e02\u0e2d\u0e07 \u0e14\u0e23.\u0e1f\u0e32\u0e23\u0e34\u0e14 \u0e1b\u0e32\u0e01\u0e01\u0e32\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19\u0e2a\u0e35\u0e14\u0e33\u0e41\u0e25\u0e30\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e01\u0e25\u0e48\u0e2d\u0e07\u0e14\u0e34\u0e19\u0e2a\u0e2d\n\u0e0b\u0e35\u0e15\u0e35: \u0e42\u0e2d\u0e40\u0e04 \u0e40\u0e23\u0e32\u0e21\u0e32\u0e08\u0e31\u0e14\u0e42\u0e15\u0e4a\u0e30\u0e41\u0e25\u0e30\u0e40\u0e01\u0e49\u0e32\u0e2d\u0e35\u0e49\u0e01\u0e48\u0e2d\u0e19\u0e40\u0e23\u0e34\u0e48\u0e21\u0e40\u0e23\u0e35\u0e22\u0e19\u0e01\u0e31\u0e19\u0e40\u0e16\u0e2d\u0e30 \u0e0a\u0e48\u0e27\u0e22\u0e40\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e41\u0e25\u0e30\u0e40\u0e1b\u0e34\u0e14\u0e2b\u0e19\u0e49\u0e32\u0e15\u0e48\u0e32\u0e07\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e2b\u0e49\u0e2b\u0e49\u0e2d\u0e07\u0e19\u0e35\u0e49\u0e2a\u0e27\u0e48\u0e32\u0e07\u0e41\u0e25\u0e30\u0e40\u0e22\u0e47\u0e19\u0e2a\u0e1a\u0e32\u0e22\u0e02\u0e36\u0e49\u0e19\n\u0e44\u0e2d\u0e21\u0e31\u0e19: \u0e44\u0e14\u0e49\u0e40\u0e25\u0e22\u0e0b\u0e35\u0e15\u0e35 \u0e09\u0e31\u0e19\u0e08\u0e30\u0e40\u0e1b\u0e34\u0e14\u0e2b\u0e19\u0e49\u0e32\u0e15\u0e48\u0e32\u0e07\u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e19\u0e35\u0e49"
+  };
+
+  var DIALOGUE_2 = {
+    title: "Perbualan 2: Mengemas Rumah Sebelum Hari Raya (\u0e08\u0e31\u0e14\u0e40\u0e01\u0e47\u0e1a\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07\u0e43\u0e19\u0e1a\u0e49\u0e32\u0e19\u0e01\u0e48\u0e2d\u0e19\u0e27\u0e31\u0e19\u0e2e\u0e32\u0e23\u0e35\u0e23\u0e32\u0e22\u0e2d)",
+    malay: "Ibu: Nabila, tolong bantu ibu mengemas ruang tamu dan dapur sebelum tetamu datang pada hari raya nanti.\nNabila: Baik, ibu. Di manakah saya patut meletakkan pinggan dan cawan kaca yang baru dibasuh ini?\nIbu: Susun pinggan itu di dalam almari dapur, manakala cawan kaca diletakkan di atas dulang di sebelah peti sejuk.\nNabila: Bagaimana pula dengan bantal dan selimut di ruang tamu, ibu?\nIbu: Masukkan selimut ke dalam almari pakaian di bilik tidur utama. Susun bantal kusyen dengan kemas di atas sofa. Jangan lupa lap cermin dan gambar keluarga pada dinding.\nNabila: Baiklah, ibu. Selepas itu, saya akan membuang semua kotak lama ke dalam tong sampah di luar rumah dan menyapu lantai sehingga bersih.\nIbu: Terima kasih, Nabila. Rumah kita pasti kelihatan cantik dan selesa.",
+    thai: "\u0e41\u0e21\u0e48: \u0e19\u0e32\u0e1a\u0e34\u0e25\u0e32 \u0e0a\u0e48\u0e27\u0e22\u0e41\u0e21\u0e48\u0e08\u0e31\u0e14\u0e2b\u0e49\u0e2d\u0e07\u0e23\u0e31\u0e1a\u0e41\u0e02\u0e01\u0e41\u0e25\u0e30\u0e2b\u0e49\u0e2d\u0e07\u0e04\u0e23\u0e31\u0e27\u0e01\u0e48\u0e2d\u0e19\u0e41\u0e02\u0e01\u0e08\u0e30\u0e21\u0e32\u0e43\u0e19\u0e27\u0e31\u0e19\u0e2e\u0e32\u0e23\u0e35\u0e23\u0e32\u0e22\u0e2d\u0e19\u0e30\u0e25\u0e39\u0e01\n\u0e19\u0e32\u0e1a\u0e34\u0e25\u0e32: \u0e44\u0e14\u0e49\u0e04\u0e48\u0e30\u0e41\u0e21\u0e48 \u0e2b\u0e19\u0e39\u0e04\u0e27\u0e23\u0e27\u0e32\u0e07\u0e08\u0e32\u0e19\u0e41\u0e25\u0e30\u0e41\u0e01\u0e49\u0e27\u0e17\u0e35\u0e48\u0e40\u0e1e\u0e34\u0e48\u0e07\u0e25\u0e49\u0e32\u0e07\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e19\u0e35\u0e49\u0e44\u0e27\u0e49\u0e17\u0e35\u0e48\u0e44\u0e2b\u0e19\u0e04\u0e30?\n\u0e41\u0e21\u0e48: \u0e40\u0e23\u0e35\u0e22\u0e07\u0e08\u0e32\u0e19\u0e44\u0e27\u0e49\u0e43\u0e19\u0e15\u0e39\u0e49\u0e01\u0e31\u0e1a\u0e02\u0e49\u0e32\u0e27\u0e43\u0e19\u0e04\u0e23\u0e31\u0e27 \u0e2a\u0e48\u0e27\u0e19\u0e41\u0e01\u0e49\u0e27\u0e43\u0e2b\u0e49\u0e27\u0e32\u0e07\u0e1a\u0e19\u0e16\u0e32\u0e14\u0e02\u0e49\u0e32\u0e07\u0e15\u0e39\u0e49\u0e40\u0e22\u0e47\u0e19\n\u0e19\u0e32\u0e1a\u0e34\u0e25\u0e32: \u0e41\u0e25\u0e49\u0e27\u0e2b\u0e21\u0e2d\u0e19\u0e01\u0e31\u0e1a\u0e1c\u0e49\u0e32\u0e2b\u0e48\u0e21\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e23\u0e31\u0e1a\u0e41\u0e02\u0e01\u0e25\u0e48\u0e30\u0e04\u0e30\u0e41\u0e21\u0e48?\n\u0e41\u0e21\u0e48: \u0e40\u0e01\u0e47\u0e1a\u0e1c\u0e49\u0e32\u0e2b\u0e48\u0e21\u0e43\u0e2a\u0e48\u0e15\u0e39\u0e49\u0e40\u0e2a\u0e37\u0e49\u0e2d\u0e1c\u0e49\u0e32\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e19\u0e2d\u0e19\u0e43\u0e2b\u0e0d\u0e48 \u0e08\u0e31\u0e14\u0e2b\u0e21\u0e2d\u0e19\u0e2d\u0e34\u0e07\u0e43\u0e2b\u0e49\u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22\u0e1a\u0e19\u0e42\u0e0b\u0e1f\u0e32 \u0e2d\u0e22\u0e48\u0e32\u0e25\u0e37\u0e21\u0e40\u0e0a\u0e47\u0e14\u0e01\u0e23\u0e30\u0e08\u0e01\u0e41\u0e25\u0e30\u0e23\u0e39\u0e1b\u0e20\u0e32\u0e1e\u0e04\u0e23\u0e2d\u0e1a\u0e04\u0e23\u0e31\u0e27\u0e1a\u0e19\u0e1c\u0e19\u0e31\u0e07\u0e14\u0e49\u0e27\u0e22\u0e19\u0e30\n\u0e19\u0e32\u0e1a\u0e34\u0e25\u0e32: \u0e44\u0e14\u0e49\u0e04\u0e48\u0e30\u0e41\u0e21\u0e48 \u0e2b\u0e25\u0e31\u0e07\u0e08\u0e32\u0e01\u0e19\u0e31\u0e49\u0e19\u0e2b\u0e19\u0e39\u0e08\u0e30\u0e17\u0e34\u0e49\u0e07\u0e01\u0e25\u0e48\u0e2d\u0e07\u0e40\u0e01\u0e48\u0e32\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14\u0e25\u0e07\u0e43\u0e19\u0e16\u0e31\u0e07\u0e02\u0e22\u0e30\u0e19\u0e2d\u0e01\u0e1a\u0e49\u0e32\u0e19\u0e41\u0e25\u0e30\u0e01\u0e27\u0e32\u0e14\u0e1e\u0e37\u0e49\u0e19\u0e43\u0e2b\u0e49\u0e2a\u0e30\u0e2d\u0e32\u0e14\n\u0e41\u0e21\u0e48: \u0e02\u0e2d\u0e1a\u0e43\u0e08\u0e21\u0e32\u0e01\u0e19\u0e30\u0e19\u0e32\u0e1a\u0e34\u0e25\u0e32 \u0e1a\u0e49\u0e32\u0e19\u0e02\u0e2d\u0e07\u0e40\u0e23\u0e32\u0e08\u0e30\u0e15\u0e49\u0e2d\u0e07\u0e14\u0e39\u0e2a\u0e27\u0e22\u0e07\u0e32\u0e21\u0e41\u0e25\u0e30\u0e19\u0e48\u0e32\u0e2d\u0e22\u0e39\u0e48\u0e41\u0e19\u0e48\u0e19\u0e2d\u0e19"
+  };
+
+  var READING_1 = {
+    title: "Petikan 1: Suasana Rumah Tradisional Melayu dan Perabotnya (\u0e1a\u0e23\u0e23\u0e22\u0e32\u0e01\u0e32\u0e28\u0e40\u0e23\u0e37\u0e2d\u0e19\u0e44\u0e17\u0e22-\u0e21\u0e25\u0e32\u0e22\u0e39\u0e41\u0e25\u0e30\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e40\u0e23\u0e37\u0e2d\u0e19)",
+    malay: "Rumah tradisional Melayu mempunyai reka bentuk yang unik dan sesuai dengan iklim tropika. Di bahagian serambi, terdapat beberapa buah kerusi kayu dan sebuah meja rendah untuk menyambut tetamu yang berkunjung. Tingkap rumah tradisional dibina besar dan banyak supaya udara segar mudah masuk ke dalam rumah. Pada dinding kayu pula, sering digantung gambar keluarga serta cermin hiasan yang cantik. Di dalam bilik tidur, terdapat katil kayu yang dilengkapi dengan bantal empuk dan selimut tenunan tempatan. Di sudut bilik, berdiri sebuah almari besar untuk menyimpan pakaian tradisional seperti baju kurung dan baju Melayu. Apabila waktu malam tiba, lampu dipasang untuk menerangi ruang rumah yang bersih dan kemas. Susunan objek di dalam rumah Melayu mencerminkan nilai kesopanan, kebersihan dan keharmonian hidup berkeluarga.",
+    thai: "\u0e40\u0e23\u0e37\u0e2d\u0e19\u0e44\u0e17\u0e22-\u0e21\u0e25\u0e32\u0e22\u0e39\u0e41\u0e1a\u0e1a\u0e14\u0e31\u0e49\u0e07\u0e40\u0e14\u0e34\u0e21\u0e21\u0e35\u0e23\u0e39\u0e1b\u0e41\u0e1a\u0e1a\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19\u0e40\u0e2d\u0e01\u0e25\u0e31\u0e01\u0e29\u0e13\u0e4c\u0e41\u0e25\u0e30\u0e40\u0e2b\u0e21\u0e32\u0e30\u0e01\u0e31\u0e1a\u0e20\u0e39\u0e21\u0e34\u0e2d\u0e32\u0e01\u0e32\u0e28\u0e40\u0e02\u0e15\u0e23\u0e49\u0e2d\u0e19 \u0e1a\u0e23\u0e34\u0e40\u0e27\u0e13\u0e23\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e07\u0e1a\u0e49\u0e32\u0e19\u0e21\u0e35\u0e40\u0e01\u0e49\u0e32\u0e2d\u0e35\u0e49\u0e44\u0e21\u0e49\u0e2b\u0e25\u0e32\u0e22\u0e15\u0e31\u0e27\u0e41\u0e25\u0e30\u0e42\u0e15\u0e4a\u0e30\u0e40\u0e15\u0e35\u0e49\u0e22\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e15\u0e31\u0e27\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e15\u0e49\u0e2d\u0e19\u0e23\u0e31\u0e1a\u0e41\u0e02\u0e01\u0e17\u0e35\u0e48\u0e21\u0e32\u0e40\u0e22\u0e37\u0e2d\u0e19 \u0e2b\u0e19\u0e49\u0e32\u0e15\u0e48\u0e32\u0e07\u0e02\u0e2d\u0e07\u0e40\u0e23\u0e37\u0e2d\u0e19\u0e42\u0e1a\u0e23\u0e32\u0e13\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e43\u0e2b\u0e49\u0e21\u0e35\u0e02\u0e19\u0e32\u0e14\u0e43\u0e2b\u0e0d\u0e48\u0e41\u0e25\u0e30\u0e21\u0e35\u0e2b\u0e25\u0e32\u0e22\u0e1a\u0e32\u0e19\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e2b\u0e49\u0e2d\u0e32\u0e01\u0e32\u0e28\u0e1a\u0e23\u0e34\u0e2a\u0e38\u0e17\u0e18\u0e34\u0e4c\u0e16\u0e48\u0e32\u0e22\u0e40\u0e17\u0e40\u0e02\u0e49\u0e32\u0e21\u0e32\u0e43\u0e19\u0e1a\u0e49\u0e32\u0e19\u0e44\u0e14\u0e49\u0e2a\u0e30\u0e14\u0e27\u0e01 \u0e1a\u0e19\u0e1c\u0e19\u0e31\u0e07\u0e44\u0e21\u0e49\u0e21\u0e31\u0e01\u0e41\u0e02\u0e27\u0e19\u0e23\u0e39\u0e1b\u0e20\u0e32\u0e1e\u0e04\u0e23\u0e2d\u0e1a\u0e04\u0e23\u0e31\u0e27\u0e41\u0e25\u0e30\u0e01\u0e23\u0e30\u0e08\u0e01\u0e1b\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e17\u0e35\u0e48\u0e2a\u0e27\u0e22\u0e07\u0e32\u0e21 \u0e20\u0e32\u0e22\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e19\u0e2d\u0e19\u0e21\u0e35\u0e40\u0e15\u0e35\u0e22\u0e07\u0e44\u0e21\u0e49\u0e17\u0e35\u0e48\u0e21\u0e35\u0e2b\u0e21\u0e2d\u0e19\u0e19\u0e38\u0e48\u0e21\u0e41\u0e25\u0e30\u0e1c\u0e49\u0e32\u0e2b\u0e48\u0e21\u0e17\u0e2d\u0e1e\u0e37\u0e49\u0e19\u0e40\u0e21\u0e37\u0e2d\u0e07 \u0e21\u0e38\u0e21\u0e2b\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e15\u0e39\u0e49\u0e40\u0e2a\u0e37\u0e49\u0e2d\u0e1c\u0e49\u0e32\u0e02\u0e19\u0e32\u0e14\u0e43\u0e2b\u0e0d\u0e48\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e40\u0e01\u0e47\u0e1a\u0e0a\u0e38\u0e14\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e0a\u0e32\u0e15\u0e34\u0e40\u0e0a\u0e48\u0e19 \u0e1a\u0e32\u0e08\u0e39\u0e01\u0e39\u0e23\u0e38\u0e07\u0e41\u0e25\u0e30\u0e1a\u0e32\u0e08\u0e39\u0e21\u0e25\u0e32\u0e22\u0e39 \u0e40\u0e21\u0e37\u0e48\u0e2d\u0e16\u0e36\u0e07\u0e40\u0e27\u0e25\u0e32\u0e01\u0e25\u0e32\u0e07\u0e04\u0e37\u0e19\u0e08\u0e30\u0e40\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e2b\u0e49\u0e41\u0e2a\u0e07\u0e2a\u0e27\u0e48\u0e32\u0e07\u0e41\u0e01\u0e48\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48\u0e1a\u0e49\u0e32\u0e19\u0e17\u0e35\u0e48\u0e2a\u0e30\u0e2d\u0e32\u0e14\u0e41\u0e25\u0e30\u0e40\u0e1b\u0e47\u0e19\u0e23\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e1a"
+  };
+
+  var READING_2 = {
+    title: "Petikan 2: Pengurusan Peralatan Digital dan Alat Tulis Mahasiswa (\u0e01\u0e32\u0e23\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25\u0e41\u0e25\u0e30\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e40\u0e02\u0e35\u0e22\u0e19\u0e02\u0e2d\u0e07\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32)",
+    malay: "Dalam era pembelajaran moden di universiti, setiap mahasiswa memerlukan pelbagai objek sekeliling untuk menyokong aktiviti akademik harian mereka. Di atas meja belajar di bilik asrama, lazimnya terdapat sebuah komputer riba yang digunakan untuk menaip tugasan dan mencari maklumat. Di sebelah komputer riba itu, diletakkan telefon pintar dan jam tangan pintar agar pelajar mudah menyemak jadual kuliah. Selain peranti digital, alat tulis tradisional seperti pen, pensel, pembaris dan buku catatan masih memainkan peranan penting. Semua alat tulis tersebut disimpan dengan teratur di dalam beg galas bersama dompet dan kunci bilik supaya tidak mudah hilang. Sebelum keluar ke kampus pada waktu pagi, pelajar juga digalakkan membawa sebatang payung lipat sebagai persediaan menghadapi cuaca hujan. Pengurusan objek peribadi yang sistematik membantu mahasiswa belajar dengan lebih fokus, berdisiplin dan cekap sepanjang semester.",
+    thai: "\u0e43\u0e19\u0e22\u0e38\u0e04\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49\u0e2a\u0e21\u0e31\u0e22\u0e43\u0e2b\u0e21\u0e48\u0e43\u0e19\u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22 \u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e17\u0e38\u0e01\u0e04\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07\u0e23\u0e2d\u0e1a\u0e15\u0e31\u0e27\u0e17\u0e35\u0e48\u0e2b\u0e25\u0e32\u0e01\u0e2b\u0e25\u0e32\u0e22\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e2a\u0e19\u0e31\u0e1a\u0e2a\u0e19\u0e38\u0e19\u0e01\u0e34\u0e08\u0e01\u0e23\u0e23\u0e21\u0e17\u0e32\u0e07\u0e27\u0e34\u0e0a\u0e32\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19 \u0e1a\u0e19\u0e42\u0e15\u0e4a\u0e30\u0e2d\u0e48\u0e32\u0e19\u0e2b\u0e19\u0e31\u0e07\u0e2a\u0e37\u0e2d\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e1e\u0e31\u0e01\u0e21\u0e31\u0e01\u0e21\u0e35\u0e04\u0e2d\u0e21\u0e1e\u0e34\u0e27\u0e40\u0e15\u0e2d\u0e23\u0e4c\u0e1e\u0e01\u0e1e\u0e32\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e1e\u0e34\u0e21\u0e1e\u0e4c\u0e07\u0e32\u0e19\u0e41\u0e25\u0e30\u0e04\u0e49\u0e19\u0e04\u0e27\u0e49\u0e32\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25 \u0e02\u0e49\u0e32\u0e07\u0e04\u0e2d\u0e21\u0e1e\u0e34\u0e27\u0e40\u0e15\u0e2d\u0e23\u0e4c\u0e1e\u0e01\u0e1e\u0e32\u0e19\u0e31\u0e49\u0e19\u0e27\u0e32\u0e07\u0e2a\u0e21\u0e32\u0e23\u0e4c\u0e17\u0e42\u0e1f\u0e19\u0e41\u0e25\u0e30\u0e19\u0e32\u0e2c\u0e34\u0e01\u0e32\u0e2d\u0e31\u0e08\u0e09\u0e23\u0e34\u0e22\u0e30\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e2b\u0e49\u0e1c\u0e39\u0e49\u0e40\u0e23\u0e35\u0e22\u0e19\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e23\u0e35\u0e22\u0e19\u0e44\u0e14\u0e49\u0e2a\u0e30\u0e14\u0e27\u0e01 \u0e19\u0e2d\u0e01\u0e08\u0e32\u0e01\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25\u0e41\u0e25\u0e49\u0e27 \u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e40\u0e02\u0e35\u0e22\u0e19\u0e14\u0e31\u0e49\u0e07\u0e40\u0e14\u0e34\u0e21\u0e40\u0e0a\u0e48\u0e19 \u0e1b\u0e32\u0e01\u0e01\u0e32 \u0e14\u0e34\u0e19\u0e2a\u0e2d \u0e44\u0e21\u0e49\u0e1a\u0e23\u0e23\u0e17\u0e31\u0e14 \u0e41\u0e25\u0e30\u0e2a\u0e21\u0e38\u0e14\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e22\u0e31\u0e07\u0e04\u0e07\u0e21\u0e35\u0e1a\u0e17\u0e1a\u0e32\u0e17\u0e2a\u0e33\u0e04\u0e31\u0e0d \u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e40\u0e02\u0e35\u0e22\u0e19\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14\u0e16\u0e39\u0e01\u0e40\u0e01\u0e47\u0e1a\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e23\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e1a\u0e43\u0e19\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e40\u0e1b\u0e49\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e2a\u0e15\u0e32\u0e07\u0e04\u0e4c\u0e41\u0e25\u0e30\u0e01\u0e38\u0e0d\u0e41\u0e08\u0e2b\u0e49\u0e2d\u0e07\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e44\u0e21\u0e48\u0e43\u0e2b\u0e49\u0e2b\u0e32\u0e22\u0e07\u0e48\u0e32\u0e22 \u0e01\u0e48\u0e2d\u0e19\u0e2d\u0e2d\u0e01\u0e44\u0e1b\u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22\u0e43\u0e19\u0e15\u0e2d\u0e19\u0e40\u0e0a\u0e49\u0e32 \u0e1c\u0e39\u0e49\u0e40\u0e23\u0e35\u0e22\u0e19\u0e22\u0e31\u0e07\u0e44\u0e14\u0e49\u0e23\u0e31\u0e1a\u0e04\u0e33\u0e41\u0e19\u0e30\u0e19\u0e33\u0e43\u0e2b\u0e49\u0e1e\u0e01\u0e23\u0e48\u0e21\u0e1e\u0e31\u0e1a\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e04\u0e31\u0e19\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e15\u0e23\u0e35\u0e22\u0e21\u0e23\u0e31\u0e1a\u0e21\u0e37\u0e2d\u0e01\u0e31\u0e1a\u0e1d\u0e19 \u0e01\u0e32\u0e23\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07\u0e2a\u0e48\u0e27\u0e19\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e23\u0e30\u0e1a\u0e1a\u0e0a\u0e48\u0e27\u0e22\u0e43\u0e2b\u0e49\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49\u0e44\u0e14\u0e49\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e21\u0e35\u0e2a\u0e21\u0e32\u0e18\u0e34 \u0e21\u0e35\u0e27\u0e34\u0e19\u0e31\u0e22 \u0e41\u0e25\u0e30\u0e21\u0e35\u0e1b\u0e23\u0e30\u0e2a\u0e34\u0e17\u0e18\u0e34\u0e20\u0e32\u0e1e\u0e15\u0e25\u0e2d\u0e14\u0e20\u0e32\u0e04\u0e01\u0e32\u0e23\u0e28\u0e36\u0e01\u0e29\u0e32"
+  };
+
+  function renderVocabSlice(startIdx, endIdx, pageId) {
+    var slice = VOCAB_30.slice(startIdx, endIdx);
+    var wordsOnly = [];
+    var html = "<div class='u7-audio-box'>";
+    html += "<button type='button' class='u7-btn u7-btn-secondary u7-btn-sm' onclick='window.u7SpeakAllSlice(" + startIdx + "," + endIdx + ")'>\ud83d\udd0a \u0e2d\u0e48\u0e32\u0e19\u0e2d\u0e2d\u0e01\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14\u0e43\u0e19\u0e2b\u0e19\u0e49\u0e32\u0e19\u0e35\u0e49</button>";
+    html += "<button type='button' class='u7-btn u7-btn-outline u7-btn-sm' onclick='window.u7StopAudio()'>\u23f9 \u0e2b\u0e22\u0e38\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07</button>";
+    html += "<label>\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2d\u0e48\u0e32\u0e19: <input type='range' min='0' max='1' step='0.1' value='" + state.ttsVol + "' onchange='window.u7SetTtsVol(this.value)' /></label>";
+    html += "</div><div class='u7-vocab-grid'>";
+    for (var i = 0; i < slice.length; i++) {
+      var num = startIdx + i + 1;
+      var item = slice[i];
+      wordsOnly.push(item.m);
+      html += "<div class='u7-vocab-item'><div><strong>" + num + ". " + u7Esc(item.m) + "</strong> <span class='u7-badge u7-badge-info'>" + u7Esc(item.p) + "</span><br/><span>" + u7Esc(item.t) + "</span></div>";
+      html += "<button type='button' class='u7-btn u7-btn-primary u7-btn-sm' onclick='window.u7PlayText(\"" + u7Esc(item.m) + "\")'>\ud83d\udd0a</button></div>";
+    }
+    html += "</div>";
+    html += "<div style='margin-top:14px;text-align:center;'>";
+    html += "<button type='button' class='u7-btn u7-btn-accent' onclick='window.u7SpeakAllSlice(" + startIdx + "," + endIdx + ")'>\ud83d\udd0a \u0e1f\u0e31\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2d\u0e48\u0e32\u0e19\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14\u0e43\u0e19\u0e2b\u0e19\u0e49\u0e32\u0e19\u0e35\u0e49 (" + (startIdx + 1) + "-" + endIdx + ")</button>";
+    html += "</div>";
+    return html;
+  }
+
+  function renderPageContent(page) {
+    switch (page) {
+      case 1:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 1: \u0e0a\u0e37\u0e48\u0e2d\u0e2b\u0e31\u0e27\u0e02\u0e49\u0e2d\u0e2b\u0e25\u0e31\u0e01\u0e41\u0e25\u0e30\u0e20\u0e32\u0e1e\u0e23\u0e27\u0e21\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19</h2>" +
+          "<p><strong>\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48 7: \u0e2a\u0e34\u0e48\u0e07\u0e15\u0e48\u0e32\u0e07\u0e46 \u0e23\u0e2d\u0e1a\u0e15\u0e31\u0e27 (Objek Sekeliling)</strong></p>" +
+          "<p>\u0e23\u0e32\u0e22\u0e27\u0e34\u0e0a\u0e32 <strong>11-034-104 \u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e43\u0e19\u0e0a\u0e35\u0e27\u0e34\u0e15\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19 (Malay for Daily Life)</strong> \u0e21\u0e38\u0e48\u0e07\u0e40\u0e19\u0e49\u0e19\u0e43\u0e2b\u0e49\u0e1c\u0e39\u0e49\u0e40\u0e23\u0e35\u0e22\u0e19\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e23\u0e30\u0e1a\u0e38\u0e0a\u0e37\u0e48\u0e2d\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e43\u0e0a\u0e49\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e40\u0e23\u0e35\u0e22\u0e19 \u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e2d\u0e32\u0e28\u0e31\u0e22 \u0e41\u0e25\u0e30\u0e02\u0e2d\u0e07\u0e43\u0e0a\u0e49\u0e2a\u0e48\u0e27\u0e19\u0e15\u0e31\u0e27\u0e44\u0e14\u0e49\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e15\u0e32\u0e21\u0e2b\u0e25\u0e31\u0e01\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e01\u0e25\u0e32\u0e07 (Bahasa Melayu Baku) \u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e17\u0e31\u0e49\u0e07\u0e1a\u0e23\u0e23\u0e22\u0e32\u0e22\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e17\u0e35\u0e48\u0e15\u0e31\u0e49\u0e07 \u0e25\u0e31\u0e01\u0e29\u0e13\u0e19\u0e32\u0e21 \u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e41\u0e2a\u0e14\u0e07\u0e04\u0e27\u0e32\u0e21\u0e40\u0e1b\u0e47\u0e19\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07\u0e43\u0e19\u0e2a\u0e16\u0e32\u0e19\u0e01\u0e32\u0e23\u0e13\u0e4c\u0e08\u0e23\u0e34\u0e07</p>" +
+          "<svg class='u7-svg-scene' viewBox='0 0 560 210' xmlns='http://www.w3.org/2000/svg'>" +
+          "<rect x='0' y='0' width='560' height='210' fill='#f0fdfa'/>" +
+          "<rect x='30' y='25' width='120' height='80' rx='6' fill='#bae6fd' stroke='#0369a1' stroke-width='2'/>" +
+          "<text x='90' y='70' font-size='13' text-anchor='middle' fill='#0c4a6e' font-weight='bold'>tingkap (\u0e2b\u0e19\u0e49\u0e32\u0e15\u0e48\u0e32\u0e07)</text>" +
+          "<rect x='190' y='25' width='180' height='75' rx='4' fill='#ffffff' stroke='#475569' stroke-width='2'/>" +
+          "<text x='280' y='67' font-size='13' text-anchor='middle' fill='#1e293b' font-weight='bold'>papan putih (\u0e01\u0e23\u0e30\u0e14\u0e32\u0e19)</text>" +
+          "<circle cx='465' cy='58' r='32' fill='#fef3c7' stroke='#d97706' stroke-width='2'/>" +
+          "<text x='465' y='63' font-size='12' text-anchor='middle' fill='#92400e' font-weight='bold'>jam (\u0e19\u0e32\u0e2c\u0e34\u0e01\u0e32)</text>" +
+          "<rect x='140' y='135' width='280' height='16' rx='3' fill='#b45309'/>" +
+          "<rect x='160' y='151' width='12' height='45' fill='#78350f'/>" +
+          "<rect x='388' y='151' width='12' height='45' fill='#78350f'/>" +
+          "<text x='280' y='175' font-size='13' text-anchor='middle' fill='#78350f' font-weight='bold'>meja (\u0e42\u0e15\u0e4a\u0e30)</text>" +
+          "<rect x='185' y='117' width='55' height='18' rx='2' fill='#0f766e'/>" +
+          "<text x='212' y='130' font-size='11' text-anchor='middle' fill='#ffffff'>buku</text>" +
+          "<rect x='295' y='115' width='65' height='20' rx='2' fill='#334155'/>" +
+          "<text x='327' y='129' font-size='10' text-anchor='middle' fill='#ffffff'>komputer</text>" +
+          "</svg>" +
+          "<div class='u7-audio-box'><button type='button' class='u7-btn u7-btn-primary u7-btn-sm' onclick='window.u7PlayText(\"Unit Tujuh: Objek Sekeliling\")'>\ud83d\udd0a \u0e1f\u0e31\u0e07\u0e0a\u0e37\u0e48\u0e2d\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19</button></div>";
+      case 2:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 2: \u0e27\u0e31\u0e15\u0e16\u0e38\u0e1b\u0e23\u0e30\u0e2a\u0e07\u0e04\u0e4c\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49 (Objektif Pembelajaran)</h2>" +
+          "<p>\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e28\u0e36\u0e01\u0e29\u0e32\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48 7 \u0e08\u0e1a\u0e41\u0e25\u0e49\u0e27 \u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16:</p>" +
+          "<ol>" +
+          "<li><strong>\u0e23\u0e30\u0e1a\u0e38\u0e41\u0e25\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e19\u0e32\u0e21\u0e2a\u0e32\u0e21\u0e31\u0e0d (Kata Nama Am)</strong> \u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a\u0e2a\u0e34\u0e48\u0e07\u0e15\u0e48\u0e32\u0e07\u0e46 \u0e23\u0e2d\u0e1a\u0e15\u0e31\u0e27\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e40\u0e23\u0e35\u0e22\u0e19 \u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01 \u0e41\u0e25\u0e30\u0e02\u0e2d\u0e07\u0e43\u0e0a\u0e49\u0e2a\u0e48\u0e27\u0e19\u0e15\u0e31\u0e27\u0e44\u0e14\u0e49\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e15\u0e32\u0e21\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e01\u0e25\u0e32\u0e07 (30 \u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e2b\u0e25\u0e31\u0e01)</li>" +
+          "<li><strong>\u0e2d\u0e18\u0e34\u0e1a\u0e32\u0e22\u0e42\u0e04\u0e23\u0e07\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07</strong> \u0e44\u0e14\u0e49\u0e41\u0e01\u0e48 \u0e04\u0e33\u0e0a\u0e35\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30 (Kata Ganti Nama Tunjuk: ini/itu), \u0e04\u0e33\u0e1a\u0e38\u0e1e\u0e1a\u0e17\u0e1a\u0e2d\u0e01\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07 (Kata Sendi Nama: di atas, di dalam, di bawah) \u0e41\u0e25\u0e30\u0e25\u0e31\u0e01\u0e29\u0e13\u0e19\u0e32\u0e21 (Penjodoh Bilangan) \u0e15\u0e32\u0e21\u0e2b\u0e25\u0e31\u0e01 <em>Tatabahasa Dewan</em> \u0e44\u0e14\u0e49</li>" +
+          "<li><strong>\u0e1b\u0e23\u0e30\u0e22\u0e38\u0e01\u0e15\u0e4c\u0e43\u0e0a\u0e49\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e16\u0e32\u0e21-\u0e15\u0e2d\u0e1a</strong> \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07 \u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48 \u0e41\u0e25\u0e30\u0e04\u0e27\u0e32\u0e21\u0e40\u0e1b\u0e47\u0e19\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07\u0e43\u0e19\u0e01\u0e32\u0e23\u0e1f\u0e31\u0e07 \u0e1e\u0e39\u0e14 \u0e2d\u0e48\u0e32\u0e19 \u0e41\u0e25\u0e30\u0e40\u0e02\u0e35\u0e22\u0e19\u0e43\u0e19\u0e0a\u0e35\u0e27\u0e34\u0e15\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19\u0e44\u0e14\u0e49\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e40\u0e2b\u0e21\u0e32\u0e30\u0e2a\u0e21</li>" +
+          "</ol>";
+      case 3:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 3: \u0e04\u0e33\u0e19\u0e34\u0e22\u0e32\u0e21\u0e41\u0e25\u0e30\u0e17\u0e24\u0e29\u0e0e\u0e35\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c (1) - Kata Nama Am & Kata Ganti Nama Tunjuk</h2>" +
+          "<p>\u0e2d\u0e49\u0e32\u0e07\u0e2d\u0e34\u0e07\u0e15\u0e33\u0e23\u0e32\u0e2b\u0e25\u0e31\u0e01 <em>Tatabahasa Dewan Edisi Ketiga</em> (Nik Safiah Karim et al., DBP):</p>" +
+          "<ul>" +
+          "<li><strong>Kata Nama Am (\u0e04\u0e33\u0e19\u0e32\u0e21\u0e2a\u0e32\u0e21\u0e31\u0e0d):</strong> \u0e04\u0e33\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e40\u0e23\u0e35\u0e22\u0e01\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07\u0e17\u0e31\u0e48\u0e27\u0e44\u0e1b\u0e17\u0e35\u0e48\u0e44\u0e21\u0e48\u0e0a\u0e35\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30 \u0e40\u0e02\u0e35\u0e22\u0e19\u0e14\u0e49\u0e27\u0e22\u0e15\u0e31\u0e27\u0e1e\u0e34\u0e21\u0e1e\u0e4c\u0e40\u0e25\u0e47\u0e01\u0e40\u0e2a\u0e21\u0e2d\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e2d\u0e22\u0e39\u0e48\u0e01\u0e25\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04 \u0e40\u0e0a\u0e48\u0e19 <em>meja</em> (\u0e42\u0e15\u0e4a\u0e30), <em>kerusi</em> (\u0e40\u0e01\u0e49\u0e32\u0e2d\u0e35\u0e49), <em>buku</em> (\u0e2b\u0e19\u0e31\u0e07\u0e2a\u0e37\u0e2d)</li>" +
+          "<li><strong>Kata Ganti Nama Tunjuk (\u0e04\u0e33\u0e2a\u0e23\u0e23\u0e1e\u0e19\u0e32\u0e21\u0e0a\u0e35\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30):</strong> \u0e43\u0e0a\u0e49\u0e0a\u0e35\u0e49\u0e23\u0e30\u0e22\u0e30\u0e02\u0e2d\u0e07\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07 \u0e44\u0e14\u0e49\u0e41\u0e01\u0e48 <strong>ini</strong> (\u0e19\u0e35\u0e49 - \u0e2d\u0e22\u0e39\u0e48\u0e43\u0e01\u0e25\u0e49\u0e1c\u0e39\u0e49\u0e1e\u0e39\u0e14) \u0e41\u0e25\u0e30 <strong>itu</strong> (\u0e19\u0e31\u0e49\u0e19 - \u0e2d\u0e22\u0e39\u0e48\u0e44\u0e01\u0e25\u0e1c\u0e39\u0e49\u0e1e\u0e39\u0e14) \u0e42\u0e14\u0e22\u0e27\u0e32\u0e07\u0e44\u0e27\u0e49 <strong>\u0e2b\u0e25\u0e31\u0e07\u0e04\u0e33\u0e19\u0e32\u0e21\u0e40\u0e2a\u0e21\u0e2d</strong> (Hukum D-M: Diterangkan-Menerangkan) \u0e40\u0e0a\u0e48\u0e19 <em>buku ini</em> (\u0e2b\u0e19\u0e31\u0e07\u0e2a\u0e37\u0e2d\u0e40\u0e25\u0e48\u0e21\u0e19\u0e35\u0e49), <em>almari itu</em> (\u0e15\u0e39\u0e49\u0e43\u0e1a\u0e19\u0e31\u0e49\u0e19)</li>" +
+          "<li><strong>\u0e42\u0e04\u0e23\u0e07\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e19\u0e32\u0e21 (Frasa Nama + Frasa Nama):</strong> \u0e43\u0e0a\u0e49\u0e04\u0e33\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21 <strong>ialah</strong> \u0e2b\u0e19\u0e49\u0e32\u0e04\u0e33\u0e19\u0e32\u0e21 \u0e40\u0e0a\u0e48\u0e19 <em>Ini ialah pen saya.</em> (\u0e19\u0e35\u0e48\u0e04\u0e37\u0e2d\u0e1b\u0e32\u0e01\u0e01\u0e32\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19)</li>" +
+          "</ul>";
+      case 4:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 4: \u0e04\u0e33\u0e19\u0e34\u0e22\u0e32\u0e21\u0e41\u0e25\u0e30\u0e17\u0e24\u0e29\u0e0e\u0e35\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c (2) - Kata Sendi Nama & Penjodoh Bilangan</h2>" +
+          "<p>\u0e01\u0e32\u0e23\u0e1a\u0e2d\u0e01\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e41\u0e25\u0e30\u0e25\u0e31\u0e01\u0e29\u0e13\u0e19\u0e32\u0e21\u0e02\u0e2d\u0e07\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07\u0e15\u0e32\u0e21\u0e2b\u0e25\u0e31\u0e01 DBP:</p>" +
+          "<table class='u7-table'><tr><th>\u0e2b\u0e25\u0e31\u0e01\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c</th><th>\u0e23\u0e39\u0e1b\u0e41\u0e1a\u0e1a\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39</th><th>\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e41\u0e25\u0e30\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e21\u0e32\u0e22</th></tr>" +
+          "<tr><td><strong>Kata Sendi Nama + Kata Arah</strong><br/>(\u0e1a\u0e38\u0e1e\u0e1a\u0e17\u0e1a\u0e2d\u0e01\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07)</td><td>di atas / di bawah / di dalam / di luar / di sebelah</td><td><em>di atas meja</em> (\u0e1a\u0e19\u0e42\u0e15\u0e4a\u0e30), <em>di dalam beg</em> (\u0e43\u0e19\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32) *<strong>di</strong> \u0e15\u0e49\u0e2d\u0e07\u0e40\u0e27\u0e49\u0e19\u0e27\u0e23\u0e23\u0e04\u0e40\u0e2a\u0e21\u0e2d</td></tr>" +
+          "<tr><td><strong>Penjodoh Bilangan</strong><br/>(\u0e25\u0e31\u0e01\u0e29\u0e13\u0e19\u0e32\u0e21)</td><td>buah / batang / keping / helai / bilah</td><td><em>sebuah kerusi</em> (\u0e40\u0e01\u0e49\u0e32\u0e2d\u0e35\u0e49 1 \u0e15\u0e31\u0e27), <em>sebatang pen</em> (\u0e1b\u0e32\u0e01\u0e01\u0e32 1 \u0e14\u0e49\u0e32\u0e21), <em>sekeping gambar</em> (\u0e23\u0e39\u0e1b 1 \u0e43\u0e1a)</td></tr>" +
+          "<tr><td><strong>Kata Ganti Nama Milik</strong><br/>(\u0e41\u0e2a\u0e14\u0e07\u0e04\u0e27\u0e32\u0e21\u0e40\u0e1b\u0e47\u0e19\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07)</td><td>Kata Nama + saya / kamu / dia / -nya</td><td><em>dompet saya</em> (\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e2a\u0e15\u0e32\u0e07\u0e04\u0e4c\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19), <em>kuncinya</em> (\u0e01\u0e38\u0e0d\u0e41\u0e08\u0e02\u0e2d\u0e07\u0e40\u0e02\u0e32)</td></tr></table>";
+      case 5:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 5: \u0e1a\u0e17\u0e2a\u0e19\u0e17\u0e19\u0e32\u0e17\u0e35\u0e48 1 (\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e1e\u0e37\u0e49\u0e19\u0e10\u0e32\u0e19) - Di Dalam Bilik Kuliah</h2>" +
+          "<p><span class='u7-badge u7-badge-ok'>\u0e04\u0e27\u0e32\u0e21\u0e22\u0e32\u0e27 ~132 \u0e04\u0e33 · \u0e23\u0e30\u0e14\u0e31\u0e1a\u0e04\u0e48\u0e2d\u0e19\u0e02\u0e49\u0e32\u0e07\u0e07\u0e48\u0e32\u0e22</span></p>" +
+          "<div class='u7-audio-box'>" +
+          "<button type='button' class='u7-btn u7-btn-primary u7-btn-sm' onclick='window.u7PlayText(window.U7_DATA.D1)'>\u25b6 \u0e40\u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e1a\u0e17\u0e2a\u0e19\u0e17\u0e19\u0e32\u0e17\u0e35\u0e48 1</button>" +
+          "<button type='button' class='u7-btn u7-btn-outline u7-btn-sm' onclick='window.u7StopAudio()'>\u23f9 \u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07</button>" +
+          "<label>\u0e40\u0e1e\u0e34\u0e48\u0e21-\u0e25\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07: <input type='range' min='0' max='1' step='0.1' value='" + state.ttsVol + "' onchange='window.u7SetTtsVol(this.value)' /></label>" +
+          "</div>" +
+          "<div class='u7-card' style='background:#f8fafc;white-space:pre-line;'><strong>Bahasa Melayu:</strong>\n" + u7Esc(DIALOGUE_1.malay) + "</div>" +
+          "<div class='u7-card' style='background:#f0fdf4;white-space:pre-line;'><strong>\u0e04\u0e33\u0e41\u0e1b\u0e25\u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22:</strong>\n" + u7Esc(DIALOGUE_1.thai) + "</div>";
+      case 6:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 6: \u0e1a\u0e17\u0e2a\u0e19\u0e17\u0e19\u0e32\u0e17\u0e35\u0e48 2 (\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e1b\u0e32\u0e19\u0e01\u0e25\u0e32\u0e07) - Mengemas Rumah Sebelum Hari Raya</h2>" +
+          "<p><span class='u7-badge u7-badge-info'>\u0e04\u0e27\u0e32\u0e21\u0e22\u0e32\u0e27 ~136 \u0e04\u0e33 · \u0e23\u0e30\u0e14\u0e31\u0e1a\u0e1b\u0e32\u0e19\u0e01\u0e25\u0e32\u0e07</span></p>" +
+          "<div class='u7-audio-box'>" +
+          "<button type='button' class='u7-btn u7-btn-primary u7-btn-sm' onclick='window.u7PlayText(window.U7_DATA.D2)'>\u25b6 \u0e40\u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e1a\u0e17\u0e2a\u0e19\u0e17\u0e19\u0e32\u0e17\u0e35\u0e48 2</button>" +
+          "<button type='button' class='u7-btn u7-btn-outline u7-btn-sm' onclick='window.u7StopAudio()'>\u23f9 \u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07</button>" +
+          "<label>\u0e40\u0e1e\u0e34\u0e48\u0e21-\u0e25\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07: <input type='range' min='0' max='1' step='0.1' value='" + state.ttsVol + "' onchange='window.u7SetTtsVol(this.value)' /></label>" +
+          "</div>" +
+          "<div class='u7-card' style='background:#f8fafc;white-space:pre-line;'><strong>Bahasa Melayu:</strong>\n" + u7Esc(DIALOGUE_2.malay) + "</div>" +
+          "<div class='u7-card' style='background:#f0fdf4;white-space:pre-line;'><strong>\u0e04\u0e33\u0e41\u0e1b\u0e25\u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22:</strong>\n" + u7Esc(DIALOGUE_2.thai) + "</div>";
+      case 7:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 7: \u0e1a\u0e17\u0e2d\u0e48\u0e32\u0e19\u0e17\u0e35\u0e48 1 (\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e1e\u0e37\u0e49\u0e19\u0e10\u0e32\u0e19) - Suasana Rumah Tradisional Melayu</h2>" +
+          "<p><span class='u7-badge u7-badge-ok'>\u0e04\u0e27\u0e32\u0e21\u0e22\u0e32\u0e27 ~135 \u0e04\u0e33 · \u0e23\u0e30\u0e14\u0e31\u0e1a\u0e04\u0e48\u0e2d\u0e19\u0e02\u0e49\u0e32\u0e07\u0e07\u0e48\u0e32\u0e22</span></p>" +
+          "<div class='u7-audio-box'>" +
+          "<button type='button' class='u7-btn u7-btn-primary u7-btn-sm' onclick='window.u7PlayText(window.U7_DATA.R1)'>\u25b6 \u0e40\u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e1a\u0e17\u0e2d\u0e48\u0e32\u0e19\u0e17\u0e35\u0e48 1</button>" +
+          "<button type='button' class='u7-btn u7-btn-outline u7-btn-sm' onclick='window.u7StopAudio()'>\u23f9 \u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07</button>" +
+          "<label>\u0e40\u0e1e\u0e34\u0e48\u0e21-\u0e25\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07: <input type='range' min='0' max='1' step='0.1' value='" + state.ttsVol + "' onchange='window.u7SetTtsVol(this.value)' /></label>" +
+          "</div>" +
+          "<div class='u7-card' style='background:#f8fafc;'><strong>Bahasa Melayu:</strong><p>" + u7Esc(READING_1.malay) + "</p></div>" +
+          "<div class='u7-card' style='background:#f0fdf4;'><strong>\u0e04\u0e33\u0e41\u0e1b\u0e25\u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22:</strong><p>" + u7Esc(READING_1.thai) + "</p></div>";
+      case 8:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 8: \u0e1a\u0e17\u0e2d\u0e48\u0e32\u0e19\u0e17\u0e35\u0e48 2 (\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e1b\u0e32\u0e19\u0e01\u0e25\u0e32\u0e07) - Pengurusan Peralatan Digital Mahasiswa</h2>" +
+          "<p><span class='u7-badge u7-badge-info'>\u0e04\u0e27\u0e32\u0e21\u0e22\u0e32\u0e27 ~138 \u0e04\u0e33 · \u0e23\u0e30\u0e14\u0e31\u0e1a\u0e1b\u0e32\u0e19\u0e01\u0e25\u0e32\u0e07</span></p>" +
+          "<div class='u7-audio-box'>" +
+          "<button type='button' class='u7-btn u7-btn-primary u7-btn-sm' onclick='window.u7PlayText(window.U7_DATA.R2)'>\u25b6 \u0e40\u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e1a\u0e17\u0e2d\u0e48\u0e32\u0e19\u0e17\u0e35\u0e48 2</button>" +
+          "<button type='button' class='u7-btn u7-btn-outline u7-btn-sm' onclick='window.u7StopAudio()'>\u23f9 \u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07</button>" +
+          "<label>\u0e40\u0e1e\u0e34\u0e48\u0e21-\u0e25\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07: <input type='range' min='0' max='1' step='0.1' value='" + state.ttsVol + "' onchange='window.u7SetTtsVol(this.value)' /></label>" +
+          "</div>" +
+          "<div class='u7-card' style='background:#f8fafc;'><strong>Bahasa Melayu:</strong><p>" + u7Esc(READING_2.malay) + "</p></div>" +
+          "<div class='u7-card' style='background:#f0fdf4;'><strong>\u0e04\u0e33\u0e41\u0e1b\u0e25\u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22:</strong><p>" + u7Esc(READING_2.thai) + "</p></div>";
+      case 9:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 9: \u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c Kosa Kata (A-C: \u0e25\u0e33\u0e14\u0e31\u0e1a\u0e17\u0e35\u0e48 1-6)</h2>" +
+          "<p>\u0e08\u0e31\u0e14\u0e40\u0e23\u0e35\u0e22\u0e07\u0e15\u0e32\u0e21\u0e25\u0e33\u0e14\u0e31\u0e1a\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23 A-Z \u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2d\u0e48\u0e32\u0e19\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e21\u0e32\u0e40\u0e25\u0e40\u0e0b\u0e35\u0e22:</p>" +
+          renderVocabSlice(0, 6, 9);
+      case 10:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 10: \u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c Kosa Kata (D-K: \u0e25\u0e33\u0e14\u0e31\u0e1a\u0e17\u0e35\u0e48 7-12)</h2>" +
+          "<p>\u0e08\u0e31\u0e14\u0e40\u0e23\u0e35\u0e22\u0e07\u0e15\u0e32\u0e21\u0e25\u0e33\u0e14\u0e31\u0e1a\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23 A-Z (\u0e15\u0e48\u0e2d):</p>" +
+          renderVocabSlice(6, 12, 10);
+      case 11:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 11: \u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c Kosa Kata (K-P: \u0e25\u0e33\u0e14\u0e31\u0e1a\u0e17\u0e35\u0e48 13-18)</h2>" +
+          "<p>\u0e08\u0e31\u0e14\u0e40\u0e23\u0e35\u0e22\u0e07\u0e15\u0e32\u0e21\u0e25\u0e33\u0e14\u0e31\u0e1a\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23 A-Z (\u0e15\u0e48\u0e2d):</p>" +
+          renderVocabSlice(12, 18, 11);
+      case 12:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 12: \u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c Kosa Kata (P: \u0e25\u0e33\u0e14\u0e31\u0e1a\u0e17\u0e35\u0e48 19-24)</h2>" +
+          "<p>\u0e08\u0e31\u0e14\u0e40\u0e23\u0e35\u0e22\u0e07\u0e15\u0e32\u0e21\u0e25\u0e33\u0e14\u0e31\u0e1a\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23 A-Z (\u0e15\u0e48\u0e2d):</p>" +
+          renderVocabSlice(18, 24, 12);
+      case 13:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 13: \u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c Kosa Kata (P-T: \u0e25\u0e33\u0e14\u0e31\u0e1a\u0e17\u0e35\u0e48 25-30)</h2>" +
+          "<p>\u0e08\u0e31\u0e14\u0e40\u0e23\u0e35\u0e22\u0e07\u0e15\u0e32\u0e21\u0e25\u0e33\u0e14\u0e31\u0e1a\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23 A-Z (\u0e04\u0e23\u0e1a 30 \u0e04\u0e33):</p>" +
+          renderVocabSlice(24, 30, 13);
+      case 14:
+        var pHtml = "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 14: \u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e41\u0e25\u0e30\u0e2a\u0e33\u0e19\u0e27\u0e19\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e1a\u0e48\u0e2d\u0e22 (Ayat dan Ungkapan 1-4)</h2>" +
+          "<div class='u7-audio-box'><button type='button' class='u7-btn u7-btn-secondary u7-btn-sm' onclick='window.u7SpeakPhraseSlice(0,4)'>\ud83d\udd0a \u0e2d\u0e48\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14\u0e43\u0e19\u0e2b\u0e19\u0e49\u0e32\u0e19\u0e35\u0e49</button>" +
+          "<button type='button' class='u7-btn u7-btn-outline u7-btn-sm' onclick='window.u7StopAudio()'>\u23f9 \u0e2b\u0e22\u0e38\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07</button>" +
+          "<label>\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07: <input type='range' min='0' max='1' step='0.1' value='" + state.ttsVol + "' onchange='window.u7SetTtsVol(this.value)' /></label></div>";
+        for (var i = 0; i < 4; i++) {
+          pHtml += "<div class='u7-card' style='padding:12px;'><strong>" + (i + 1) + ". " + u7Esc(PHRASES_8[i].m) + "</strong><br/><span style='color:#475569;'>" + u7Esc(PHRASES_8[i].t) + "</span> " +
+            "<button type='button' class='u7-btn u7-btn-primary u7-btn-sm' onclick='window.u7PlayText(\"" + u7Esc(PHRASES_8[i].m) + "\")'>\ud83d\udd0a \u0e1f\u0e31\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07</button></div>";
+        }
+        return pHtml;
+      case 15:
+        var pHtml2 = "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 15: \u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e41\u0e25\u0e30\u0e2a\u0e33\u0e19\u0e27\u0e19\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e1a\u0e48\u0e2d\u0e22 (Ayat dan Ungkapan 5-8)</h2>" +
+          "<div class='u7-audio-box'><button type='button' class='u7-btn u7-btn-secondary u7-btn-sm' onclick='window.u7SpeakPhraseSlice(4,8)'>\ud83d\udd0a \u0e2d\u0e48\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14\u0e43\u0e19\u0e2b\u0e19\u0e49\u0e32\u0e19\u0e35\u0e49</button>" +
+          "<button type='button' class='u7-btn u7-btn-outline u7-btn-sm' onclick='window.u7StopAudio()'>\u23f9 \u0e2b\u0e22\u0e38\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07</button>" +
+          "<label>\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07: <input type='range' min='0' max='1' step='0.1' value='" + state.ttsVol + "' onchange='window.u7SetTtsVol(this.value)' /></label></div>";
+        for (var j = 4; j < 8; j++) {
+          pHtml2 += "<div class='u7-card' style='padding:12px;'><strong>" + (j + 1) + ". " + u7Esc(PHRASES_8[j].m) + "</strong><br/><span style='color:#475569;'>" + u7Esc(PHRASES_8[j].t) + "</span> " +
+            "<button type='button' class='u7-btn u7-btn-primary u7-btn-sm' onclick='window.u7PlayText(\"" + u7Esc(PHRASES_8[j].m) + "\")'>\ud83d\udd0a \u0e1f\u0e31\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07</button></div>";
+        }
+        return pHtml2;
+      case 16:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 16: \u0e02\u0e49\u0e2d\u0e04\u0e27\u0e23\u0e23\u0e30\u0e27\u0e31\u0e07\u0e41\u0e25\u0e30\u0e02\u0e49\u0e2d\u0e1c\u0e34\u0e14\u0e1e\u0e25\u0e32\u0e14\u0e17\u0e35\u0e48\u0e1e\u0e1a\u0e1a\u0e48\u0e2d\u0e22 (Nota Kesalahan Umum: \u0e01\u0e23\u0e13\u0e35\u0e17\u0e35\u0e48 1-4)</h2>" +
+          "<table class='u7-table'><tr><th>\u0e01\u0e23\u0e13\u0e35</th><th>\u0e23\u0e39\u0e1b\u0e41\u0e1a\u0e1a\u0e17\u0e35\u0e48\u0e1c\u0e34\u0e14 (Salah)</th><th>\u0e23\u0e39\u0e1b\u0e41\u0e1a\u0e1a\u0e17\u0e35\u0e48\u0e16\u0e39\u0e01 (Betul)</th><th>\u0e04\u0e33\u0e2d\u0e18\u0e34\u0e1a\u0e32\u0e22\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e44\u0e17\u0e22</th></tr>" +
+          "<tr><td>1. \u0e01\u0e32\u0e23\u0e40\u0e27\u0e49\u0e19\u0e27\u0e23\u0e23\u0e04\u0e04\u0e33\u0e1a\u0e38\u0e1e\u0e1a\u0e17 <em>di</em></td><td><s>diatas meja</s> / <s>didalam beg</s></td><td><strong>di atas meja</strong> / <strong>di dalam beg</strong></td><td><em>di</em> \u0e17\u0e35\u0e48\u0e19\u0e33\u0e2b\u0e19\u0e49\u0e32\u0e04\u0e33\u0e1a\u0e2d\u0e01\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07\u0e2b\u0e23\u0e37\u0e2d\u0e2a\u0e16\u0e32\u0e19\u0e17\u0e35\u0e48 \u0e40\u0e1b\u0e47\u0e19 Kata Sendi Nama \u0e15\u0e49\u0e2d\u0e07\u0e40\u0e02\u0e35\u0e22\u0e19\u0e41\u0e22\u0e01\u0e04\u0e33\u0e40\u0e2a\u0e21\u0e2d (\u0e15\u0e48\u0e32\u0e07\u0e08\u0e32\u0e01\u0e2d\u0e38\u0e1b\u0e2a\u0e23\u0e23\u0e04 <em>di-</em> \u0e02\u0e2d\u0e07\u0e01\u0e23\u0e34\u0e22\u0e32\u0e16\u0e39\u0e01\u0e01\u0e23\u0e30\u0e17\u0e33)</td></tr>" +
+          "<tr><td>2. \u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e07\u0e04\u0e33\u0e0a\u0e35\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30 <em>ini/itu</em></td><td><s>ini buku</s> / <s>itu kerusi</s></td><td><strong>buku ini</strong> / <strong>kerusi itu</strong></td><td>\u0e43\u0e19\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e43\u0e0a\u0e49\u0e01\u0e0e D-M (\u0e04\u0e33\u0e2b\u0e25\u0e31\u0e01\u0e2d\u0e22\u0e39\u0e48\u0e2b\u0e19\u0e49\u0e32 \u0e04\u0e33\u0e02\u0e22\u0e32\u0e22\u0e2d\u0e22\u0e39\u0e48\u0e2b\u0e25\u0e31\u0e07) \u0e2b\u0e49\u0e32\u0e21\u0e27\u0e32\u0e07 ini/itu \u0e2b\u0e19\u0e49\u0e32\u0e04\u0e33\u0e19\u0e32\u0e21\u0e41\u0e1a\u0e1a\u0e20\u0e32\u0e29\u0e32\u0e2d\u0e31\u0e07\u0e01\u0e24\u0e29 (this book)</td></tr>" +
+          "<tr><td>3. \u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49 <em>adalah</em> \u0e01\u0e31\u0e1a <em>ialah</em></td><td><s>Ini adalah pen.</s></td><td><strong>Ini ialah pen.</strong></td><td><strong>ialah</strong> \u0e43\u0e0a\u0e49\u0e2b\u0e19\u0e49\u0e32\u0e19\u0e32\u0e21\u0e27\u0e25\u0e35 (Frasa Nama) \u0e2a\u0e48\u0e27\u0e19 <em>adalah</em> \u0e43\u0e0a\u0e49\u0e2b\u0e19\u0e49\u0e32\u0e04\u0e38\u0e13\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e2b\u0e23\u0e37\u0e2d\u0e1a\u0e38\u0e1e\u0e1a\u0e17\u0e27\u0e25\u0e35</td></tr>" +
+          "<tr><td>4. \u0e25\u0e31\u0e01\u0e29\u0e13\u0e19\u0e32\u0e21\u0e02\u0e2d\u0e07 <em>kerusi / meja</em></td><td><s>seekor kerusi</s></td><td><strong>sebuah kerusi</strong></td><td>\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e44\u0e17\u0e22\u0e21\u0e31\u0e01\u0e41\u0e1b\u0e25\u0e15\u0e23\u0e07\u0e15\u0e31\u0e27\u0e27\u0e48\u0e32 \"\u0e15\u0e31\u0e27\" (ekor) \u0e41\u0e15\u0e48\u0e43\u0e19\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39 <em>ekor</em> \u0e43\u0e0a\u0e49\u0e01\u0e31\u0e1a\u0e2a\u0e31\u0e15\u0e27\u0e4c\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19 \u0e40\u0e01\u0e49\u0e32\u0e2d\u0e35\u0e49/\u0e42\u0e15\u0e4a\u0e30\u0e15\u0e49\u0e2d\u0e07\u0e43\u0e0a\u0e49 <strong>buah</strong></td></tr></table>";
+      case 17:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 17: \u0e02\u0e49\u0e2d\u0e04\u0e27\u0e23\u0e23\u0e30\u0e27\u0e31\u0e07\u0e41\u0e25\u0e30\u0e02\u0e49\u0e2d\u0e1c\u0e34\u0e14\u0e1e\u0e25\u0e32\u0e14\u0e17\u0e35\u0e48\u0e1e\u0e1a\u0e1a\u0e48\u0e2d\u0e22 (Nota Kesalahan Umum: \u0e01\u0e23\u0e13\u0e35\u0e17\u0e35\u0e48 5-8)</h2>" +
+          "<table class='u7-table'><tr><th>\u0e01\u0e23\u0e13\u0e35</th><th>\u0e23\u0e39\u0e1b\u0e41\u0e1a\u0e1a\u0e17\u0e35\u0e48\u0e1c\u0e34\u0e14 (Salah)</th><th>\u0e23\u0e39\u0e1b\u0e41\u0e1a\u0e1a\u0e17\u0e35\u0e48\u0e16\u0e39\u0e01 (Betul)</th><th>\u0e04\u0e33\u0e2d\u0e18\u0e34\u0e1a\u0e32\u0e22\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e44\u0e17\u0e22</th></tr>" +
+          "<tr><td>5. \u0e01\u0e32\u0e23\u0e2a\u0e30\u0e01\u0e14\u0e04\u0e33\u0e27\u0e48\u0e32 <em>pensel</em></td><td><s>pensil</s></td><td><strong>pensel</strong></td><td>\u0e15\u0e32\u0e21\u0e1e\u0e08\u0e19\u0e32\u0e19\u0e38\u0e01\u0e23\u0e21 Kamus Dewan \u0e2a\u0e30\u0e01\u0e14\u0e14\u0e49\u0e27\u0e22\u0e2a\u0e23\u0e30 <strong>e</strong> (\u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48 i \u0e41\u0e1a\u0e1a\u0e20\u0e32\u0e29\u0e32\u0e2d\u0e34\u0e19\u0e42\u0e14\u0e19\u0e35\u0e40\u0e0b\u0e35\u0e22)</td></tr>" +
+          "<tr><td>6. \u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49 <em>di mana</em> \u0e01\u0e25\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e1a\u0e2d\u0e01\u0e40\u0e25\u0e48\u0e32</td><td><s>Almari di mana saya simpan baju...</s></td><td><strong>Almari tempat saya menyimpan baju...</strong></td><td><em>di mana</em> \u0e43\u0e0a\u0e49\u0e40\u0e1b\u0e47\u0e19\u0e04\u0e33\u0e16\u0e32\u0e21\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19 \u0e2b\u0e49\u0e32\u0e21\u0e43\u0e0a\u0e49\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e41\u0e1a\u0e1a \"where\" \u0e43\u0e19\u0e20\u0e32\u0e29\u0e32\u0e2d\u0e31\u0e07\u0e01\u0e24\u0e29</td></tr>" +
+          "<tr><td>7. \u0e01\u0e32\u0e23\u0e2d\u0e2d\u0e01\u0e40\u0e2a\u0e35\u0e22\u0e07 <em>almari</em> \u0e41\u0e25\u0e30 <em>lantai</em></td><td>\u0e2d\u0e48\u0e32\u0e19\u0e23\u0e27\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e17\u0e49\u0e32\u0e22\u0e15\u0e01\u0e2b\u0e25\u0e48\u0e19</td><td><strong>al-ma-ri / lan-tai</strong></td><td>\u0e2d\u0e2d\u0e01\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2a\u0e23\u0e30\u0e1b\u0e23\u0e30\u0e2a\u0e21 <strong>ai</strong> \u0e43\u0e2b\u0e49\u0e0a\u0e31\u0e14\u0e40\u0e08\u0e19\u0e43\u0e19\u0e1e\u0e22\u0e32\u0e07\u0e04\u0e4c\u0e17\u0e49\u0e32\u0e22</td></tr>" +
+          "<tr><td>8. \u0e04\u0e33\u0e1b\u0e23\u0e30\u0e2a\u0e21 <em>komputer riba / peti sejuk</em></td><td><s>komputerriba</s> / <s>petisejuk</s></td><td><strong>komputer riba</strong> / <strong>peti sejuk</strong></td><td>\u0e04\u0e33\u0e1b\u0e23\u0e30\u0e2a\u0e21\u0e17\u0e31\u0e48\u0e27\u0e44\u0e1b (Kata Majmuk Bebas) \u0e15\u0e49\u0e2d\u0e07\u0e40\u0e02\u0e35\u0e22\u0e19\u0e41\u0e22\u0e01\u0e04\u0e33\u0e40\u0e2a\u0e21\u0e2d</td></tr></table>";
+      case 18:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 18: \u0e17\u0e1a\u0e17\u0e27\u0e19\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32 \u0e2a\u0e23\u0e38\u0e1b\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19 \u0e41\u0e25\u0e30\u0e40\u0e17\u0e04\u0e19\u0e34\u0e04\u0e01\u0e32\u0e23\u0e08\u0e33 (Rumusan & Teknik Ingatan)</h2>" +
+          "<div class='u7-card' style='background:#f0fdfa;'>" +
+          "<h4>1. \u0e40\u0e17\u0e04\u0e19\u0e34\u0e04\u0e01\u0e32\u0e23\u0e08\u0e33\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e15\u0e32\u0e21\u0e42\u0e0b\u0e19\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48 (Memory Palace / Zon Ruang)</h4>" +
+          "<ul>" +
+          "<li><strong>\u0e42\u0e0b\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e40\u0e23\u0e35\u0e22\u0e19 (Bilik Kuliah):</strong> meja, kerusi, papan putih, pen, pensel, pembaris, buku, beg, komputer riba</li>" +
+          "<li><strong>\u0e42\u0e0b\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e19\u0e2d\u0e19\u0e41\u0e25\u0e30\u0e1a\u0e49\u0e32\u0e19 (Rumah & Bilik Tidur):</strong> almari, katil, bantal, selimut, cermin, dinding, lantai, pintu, tingkap, lampu, gambar</li>" +
+          "<li><strong>\u0e42\u0e0b\u0e19\u0e04\u0e23\u0e31\u0e27\u0e41\u0e25\u0e30\u0e02\u0e2d\u0e07\u0e1e\u0e01\u0e1e\u0e32 (Dapur & Barang Peribadi):</strong> peti sejuk, pinggan, cawan, sudu, tong sampah, dompet, kunci, jam tangan, telefon pintar, payung</li>" +
+          "</ul></div>" +
+          "<div class='u7-card' style='background:#fffbeb;'>" +
+          "<h4>2. \u0e2a\u0e39\u0e15\u0e23\u0e08\u0e33\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c\u0e2a\u0e31\u0e49\u0e19 3 \u0e02\u0e49\u0e2d</h4>" +
+          "<p><strong>\u0e2a\u0e39\u0e15\u0e23 1:</strong> \u0e04\u0e33\u0e19\u0e32\u0e21 + ini/itu (\u0e27\u0e32\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e40\u0e2a\u0e21\u0e2d) | <strong>\u0e2a\u0e39\u0e15\u0e23 2:</strong> di + \u0e40\u0e27\u0e49\u0e19\u0e27\u0e23\u0e23\u0e04 + atas/bawah/dalam | <strong>\u0e2a\u0e39\u0e15\u0e23 3:</strong> \u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07\u0e43\u0e2b\u0e0d\u0e48\u0e43\u0e0a\u0e49 <em>buah</em>, \u0e41\u0e17\u0e48\u0e07\u0e22\u0e32\u0e27\u0e43\u0e0a\u0e49 <em>batang</em>, \u0e41\u0e1c\u0e48\u0e19\u0e1a\u0e32\u0e07\u0e43\u0e0a\u0e49 <em>keping</em></p></div>";
+      case 19:
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 19: \u0e1a\u0e23\u0e23\u0e13\u0e32\u0e19\u0e38\u0e01\u0e23\u0e21 (Bibliografi) 10 \u0e41\u0e2b\u0e25\u0e48\u0e07\u0e27\u0e34\u0e0a\u0e32\u0e01\u0e32\u0e23</h2>" +
+          "<p>\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e15\u0e33\u0e23\u0e32\u0e2b\u0e25\u0e31\u0e01\u0e41\u0e25\u0e30\u0e10\u0e32\u0e19\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e27\u0e34\u0e0a\u0e32\u0e01\u0e32\u0e23\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39 (2015–2025):</p>" +
+          "<ol style='font-size:0.93rem;'>" +
+          "<li>Nik Safiah Karim, Farid M. Onn, Hashim Haji Musa, & Abdul Hamid Mahmood. (2015). <em>Tatabahasa Dewan Edisi Ketiga</em>. Kuala Lumpur: Dewan Bahasa dan Pustaka. <a href='https://prpm.dbp.gov.my/' target='_blank' rel='noopener'>https://prpm.dbp.gov.my/</a></li>" +
+          "<li>Dewan Bahasa dan Pustaka. (2022). <em>Kamus Dewan Perdana</em>. Kuala Lumpur: Dewan Bahasa dan Pustaka. <a href='https://www.dbp.gov.my/' target='_blank' rel='noopener'>https://www.dbp.gov.my/</a></li>" +
+          "<li>Asmah Haji Omar. (2021). <em>Nahu Melayu Mutakhir Edisi Kelima</em>. Kuala Lumpur: Dewan Bahasa dan Pustaka. <a href='https://www.dbp.gov.my/' target='_blank' rel='noopener'>https://www.dbp.gov.my/</a></li>" +
+          "<li>Abdullah Hassan. (2021). <em>Tatabahasa Bahasa Melayu: Morfologi dan Sintaksis</em>. Kuala Lumpur: PTS Publications. <a href='https://scholar.google.com/scholar?q=Tatabahasa+Bahasa+Melayu+Abdullah+Hassan' target='_blank' rel='noopener'>Google Scholar</a></li>" +
+          "<li>Zaharani Ahmad. (2022). <em>Fonologi dan Morfologi Bahasa Melayu</em>. Bangi: Penerbit Universiti Kebangsaan Malaysia. <a href='https://scholar.google.com/scholar?q=Zaharani+Ahmad+Bahasa+Melayu' target='_blank' rel='noopener'>Google Scholar</a></li>" +
+          "<li>Nor Hashimah Jalaluddin. (2022). <em>Semantik dan Pragmatik Bahasa Melayu</em>. Kuala Lumpur: Dewan Bahasa dan Pustaka. <a href='https://scholar.google.com/scholar?q=Nor+Hashimah+Jalaluddin+Bahasa+Melayu' target='_blank' rel='noopener'>Google Scholar</a></li>" +
+          "<li>Awang Sariyan. (2023). <em>Santun Berbahasa dan Pedoman Bahasa Melayu Baku</em>. Kuala Lumpur: Dewan Bahasa dan Pustaka. <a href='https://scholar.google.com/scholar?q=Awang+Sariyan+Bahasa+Melayu+Baku' target='_blank' rel='noopener'>Google Scholar</a></li>" +
+          "<li>Indirawati Zahid & Mardian Shah Omar. (2023). <em>Fonetik dan Fonologi Bahasa Melayu</em>. Kuala Lumpur: PTS Akademia. <a href='https://scholar.google.com/scholar?q=Indirawati+Zahid+Fonetik+Bahasa+Melayu' target='_blank' rel='noopener'>Google Scholar</a></li>" +
+          "<li>Siti Hajar Abdul Aziz. (2024). <em>Bahasa Melayu I: Pengajaran dan Pembelajaran Bahasa Kedua</em>. Shah Alam: Oxford Fajar. <a href='https://scholar.google.com/scholar?q=Siti+Hajar+Abdul+Aziz+Bahasa+Melayu' target='_blank' rel='noopener'>Google Scholar</a></li>" +
+          "<li>Che Ibrahim Salleh & Mohamad Mokhtar Abu Hassan. (2024). <em>Penguasaan Kosa Kata dan Penjodoh Bilangan dalam Pembelajaran Bahasa Melayu Pelajar Asing</em>. Jurnal Bahasa DBP. <a href='https://jurnal.dbp.my/' target='_blank' rel='noopener'>https://jurnal.dbp.my/</a></li>" +
+          "</ol>";
+      case 20:
+        var p = u7GetProgress(state.sid);
+        var visitedCount = Object.keys(p.visited || {}).length;
+        return "<h2>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 20: \u0e2a\u0e23\u0e38\u0e1b\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19\u0e14\u0e49\u0e27\u0e22\u0e15\u0e19\u0e40\u0e2d\u0e07\u0e41\u0e25\u0e30\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19</h2>" +
+          "<div class='u7-card' style='background:#f0fdf4;border-color:#16a34a;'>" +
+          "<p><strong>\u0e1c\u0e39\u0e49\u0e40\u0e23\u0e35\u0e22\u0e19:</strong> " + u7Esc(state.fullName) + " (" + u7Esc(state.sid) + ")</p>" +
+          "<p><strong>\u0e08\u0e33\u0e19\u0e27\u0e19\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e34\u0e14\u0e28\u0e36\u0e01\u0e29\u0e32:</strong> " + visitedCount + " / 20 \u0e2b\u0e19\u0e49\u0e32</p>" +
+          "<p><strong>\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19\u0e2a\u0e30\u0e2a\u0e21\u0e08\u0e23\u0e34\u0e07 (Time-on-Task):</strong> " + state.studySeconds + " \u0e27\u0e34\u0e19\u0e32\u0e17\u0e35</p>" +
+          "<p>\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e41\u0e25\u0e49\u0e27 \u0e01\u0e23\u0e38\u0e13\u0e32\u0e01\u0e14\u0e1b\u0e38\u0e48\u0e21\u0e14\u0e49\u0e32\u0e19\u0e25\u0e48\u0e32\u0e07\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19\u0e25\u0e07 Google Sheets (<code>testType = \"Self-study\"</code>) \u0e41\u0e25\u0e30\u0e1b\u0e25\u0e14\u0e25\u0e47\u0e2d\u0e01\u0e14\u0e48\u0e32\u0e19 Practice \u0e41\u0e25\u0e30 Post-test</p>" +
+          "<button type='button' class='u7-btn u7-btn-primary' id='u7BtnSaveSelfStudy'>\u2705 \u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19\u0e41\u0e25\u0e30\u0e1b\u0e25\u0e14\u0e25\u0e47\u0e2d\u0e01\u0e41\u0e1a\u0e1a\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e2b\u0e25\u0e31\u0e07\u0e40\u0e23\u0e35\u0e22\u0e19</button>" +
+          "<div id='u7SelfStudyFeedback' style='margin-top:12px;'></div>" +
+          "</div>";
+      default:
+        return "";
+    }
+  }
+
+  var Q_BANK = [
+    {
+      id: "Q01",
+      type: "mc",
+      comp: "\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07 (Kosa Kata)",
+      bloom: "\u0e08\u0e33",
+      diff: 1,
+      title: "\u0e04\u0e33\u0e27\u0e48\u0e32 'almari' \u0e43\u0e19\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e21\u0e35\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e21\u0e32\u0e22\u0e15\u0e23\u0e07\u0e01\u0e31\u0e1a\u0e02\u0e49\u0e2d\u0e43\u0e14",
+      o: [
+        "\u0e15\u0e39\u0e49\u0e40\u0e2a\u0e37\u0e49\u0e2d\u0e1c\u0e49\u0e32 / \u0e15\u0e39\u0e49\u0e40\u0e01\u0e47\u0e1a\u0e02\u0e2d\u0e07",
+        "\u0e40\u0e15\u0e35\u0e22\u0e07\u0e19\u0e2d\u0e19",
+        "\u0e01\u0e23\u0e30\u0e08\u0e01\u0e40\u0e07\u0e32",
+        "\u0e2b\u0e19\u0e49\u0e32\u0e15\u0e48\u0e32\u0e07"
+      ],
+      exp: "almari \u0e41\u0e1b\u0e25\u0e27\u0e48\u0e32 \u0e15\u0e39\u0e49\u0e40\u0e2a\u0e37\u0e49\u0e2d\u0e1c\u0e49\u0e32\u0e2b\u0e23\u0e37\u0e2d\u0e15\u0e39\u0e49\u0e40\u0e01\u0e47\u0e1a\u0e02\u0e2d\u0e07 \u0e2a\u0e48\u0e27\u0e19 katil \u0e04\u0e37\u0e2d\u0e40\u0e15\u0e35\u0e22\u0e07\u0e19\u0e2d\u0e19 cermin \u0e04\u0e37\u0e2d\u0e01\u0e23\u0e30\u0e08\u0e01\u0e40\u0e07\u0e32 \u0e41\u0e25\u0e30 tingkap \u0e04\u0e37\u0e2d\u0e2b\u0e19\u0e49\u0e32\u0e15\u0e48\u0e32\u0e07"
+    },
+    {
+      id: "Q02",
+      type: "audio",
+      audioText: "komputer riba",
+      comp: "\u0e01\u0e32\u0e23\u0e1f\u0e31\u0e07\u0e41\u0e25\u0e30\u0e23\u0e30\u0e1a\u0e38\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c (Audio)",
+      bloom: "\u0e08\u0e33",
+      diff: 1,
+      title: "\u0e01\u0e14\u0e1f\u0e31\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2d\u0e48\u0e32\u0e19\u0e41\u0e25\u0e49\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e21\u0e32\u0e22\u0e17\u0e35\u0e48\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07",
+      o: [
+        "\u0e04\u0e2d\u0e21\u0e1e\u0e34\u0e27\u0e40\u0e15\u0e2d\u0e23\u0e4c\u0e1e\u0e01\u0e1e\u0e32 (\u0e42\u0e19\u0e49\u0e15\u0e1a\u0e38\u0e4a\u0e01)",
+        "\u0e42\u0e17\u0e23\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e21\u0e37\u0e2d\u0e16\u0e37\u0e2d\u0e2a\u0e21\u0e32\u0e23\u0e4c\u0e17\u0e42\u0e1f\u0e19",
+        "\u0e01\u0e23\u0e30\u0e14\u0e32\u0e19\u0e44\u0e27\u0e17\u0e4c\u0e1a\u0e2d\u0e23\u0e4c\u0e14",
+        "\u0e15\u0e39\u0e49\u0e40\u0e22\u0e47\u0e19"
+      ],
+      exp: "\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e17\u0e35\u0e48\u0e44\u0e14\u0e49\u0e22\u0e34\u0e19\u0e04\u0e37\u0e2d komputer riba \u0e41\u0e1b\u0e25\u0e27\u0e48\u0e32 \u0e04\u0e2d\u0e21\u0e1e\u0e34\u0e27\u0e40\u0e15\u0e2d\u0e23\u0e4c\u0e1e\u0e01\u0e1e\u0e32"
+    },
+    {
+      id: "Q03",
+      type: "image",
+      svgType: "umbrella",
+      comp: "\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07 (Kosa Kata)",
+      bloom: "\u0e08\u0e33",
+      diff: 1,
+      title: "\u0e20\u0e32\u0e1e\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e41\u0e2a\u0e14\u0e07\u0e19\u0e35\u0e49 \u0e43\u0e19\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e40\u0e23\u0e35\u0e22\u0e01\u0e27\u0e48\u0e32\u0e2d\u0e30\u0e44\u0e23",
+      o: [
+        "payung",
+        "pinggan",
+        "pembaris",
+        "pintu"
+      ],
+      exp: "\u0e20\u0e32\u0e1e\u0e04\u0e37\u0e2d \u0e23\u0e48\u0e21 \u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e04\u0e37\u0e2d payung"
+    },
+    {
+      id: "Q04",
+      type: "mc",
+      comp: "\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07 (Kosa Kata)",
+      bloom: "\u0e08\u0e33",
+      diff: 1,
+      title: "\u0e02\u0e49\u0e2d\u0e43\u0e14\u0e04\u0e37\u0e2d\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e02\u0e2d\u0e07 '\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e2a\u0e15\u0e32\u0e07\u0e04\u0e4c'",
+      o: [
+        "dompet",
+        "dinding",
+        "beg",
+        "kunci"
+      ],
+      exp: "dompet \u0e41\u0e1b\u0e25\u0e27\u0e48\u0e32 \u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e2a\u0e15\u0e32\u0e07\u0e04\u0e4c \u0e2a\u0e48\u0e27\u0e19 beg \u0e41\u0e1b\u0e25\u0e27\u0e48\u0e32\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e17\u0e31\u0e48\u0e27\u0e44\u0e1b"
+    },
+    {
+      id: "Q05",
+      type: "audio",
+      audioText: "peti sejuk",
+      comp: "\u0e01\u0e32\u0e23\u0e1f\u0e31\u0e07\u0e41\u0e25\u0e30\u0e23\u0e30\u0e1a\u0e38\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c (Audio)",
+      bloom: "\u0e08\u0e33",
+      diff: 1,
+      title: "\u0e01\u0e14\u0e1f\u0e31\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2d\u0e48\u0e32\u0e19\u0e41\u0e25\u0e49\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e27\u0e48\u0e32\u0e40\u0e1b\u0e47\u0e19\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e43\u0e14",
+      o: [
+        "\u0e15\u0e39\u0e49\u0e40\u0e22\u0e47\u0e19 - \u0e2b\u0e49\u0e2d\u0e07\u0e04\u0e23\u0e31\u0e27 (Dapur)",
+        "\u0e40\u0e15\u0e35\u0e22\u0e07\u0e19\u0e2d\u0e19 - \u0e2b\u0e49\u0e2d\u0e07\u0e19\u0e2d\u0e19 (Bilik tidur)",
+        "\u0e01\u0e23\u0e30\u0e14\u0e32\u0e19\u0e44\u0e27\u0e17\u0e4c\u0e1a\u0e2d\u0e23\u0e4c\u0e14 - \u0e2b\u0e49\u0e2d\u0e07\u0e40\u0e23\u0e35\u0e22\u0e19 (Bilik kuliah)",
+        "\u0e16\u0e31\u0e07\u0e02\u0e22\u0e30 - \u0e19\u0e2d\u0e01\u0e2d\u0e32\u0e04\u0e32\u0e23 (Luar bangunan)"
+      ],
+      exp: "peti sejuk \u0e41\u0e1b\u0e25\u0e27\u0e48\u0e32 \u0e15\u0e39\u0e49\u0e40\u0e22\u0e47\u0e19 \u0e0b\u0e36\u0e48\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e04\u0e23\u0e31\u0e27 (dapur)"
+    },
+    {
+      id: "Q06",
+      type: "mc",
+      comp: "\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e2a\u0e34\u0e48\u0e07\u0e02\u0e2d\u0e07 (Kosa Kata)",
+      bloom: "\u0e08\u0e33",
+      diff: 1,
+      title: "\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e43\u0e14\u0e43\u0e0a\u0e49\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e27\u0e31\u0e14\u0e04\u0e27\u0e32\u0e21\u0e22\u0e32\u0e27\u0e41\u0e25\u0e30\u0e02\u0e35\u0e14\u0e40\u0e2a\u0e49\u0e19\u0e15\u0e23\u0e07",
+      o: [
+        "pembaris",
+        "pinggan",
+        "selimut",
+        "bantal"
+      ],
+      exp: "pembaris \u0e41\u0e1b\u0e25\u0e27\u0e48\u0e32 \u0e44\u0e21\u0e49\u0e1a\u0e23\u0e23\u0e17\u0e31\u0e14 \u0e21\u0e32\u0e08\u0e32\u0e01\u0e23\u0e32\u0e01\u0e28\u0e31\u0e1e\u0e17\u0e4c baris (\u0e41\u0e16\u0e27/\u0e40\u0e2a\u0e49\u0e19)"
+    },
+    {
+      id: "Q07",
+      type: "mc",
+      comp: "\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c\u0e41\u0e25\u0e30\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07 (Tatabahasa)",
+      bloom: "\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08",
+      diff: 1,
+      title: "\u0e02\u0e49\u0e2d\u0e43\u0e14\u0e40\u0e02\u0e35\u0e22\u0e19\u0e27\u0e25\u0e35\u0e1a\u0e2d\u0e01\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e15\u0e32\u0e21\u0e2b\u0e25\u0e31\u0e01 Tatabahasa Dewan \u0e44\u0e14\u0e49\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07",
+      o: [
+        "di atas meja",
+        "diatas meja",
+        "di-atas meja",
+        "atas di meja"
+      ],
+      exp: "\u0e04\u0e33\u0e1a\u0e38\u0e1e\u0e1a\u0e17 di \u0e17\u0e35\u0e48\u0e19\u0e33\u0e2b\u0e19\u0e49\u0e32\u0e04\u0e33\u0e1a\u0e2d\u0e01\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07 (atas) \u0e15\u0e49\u0e2d\u0e07\u0e40\u0e27\u0e49\u0e19\u0e27\u0e23\u0e23\u0e04\u0e40\u0e2a\u0e21\u0e2d \u0e40\u0e1b\u0e47\u0e19 di atas meja"
+    },
+    {
+      id: "Q08",
+      type: "mc",
+      comp: "\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c\u0e41\u0e25\u0e30\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07 (Tatabahasa)",
+      bloom: "\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08",
+      diff: 1,
+      title: "\u0e02\u0e49\u0e2d\u0e43\u0e14\u0e40\u0e23\u0e35\u0e22\u0e07\u0e04\u0e33\u0e0a\u0e35\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30 (Kata Ganti Nama Tunjuk) \u0e15\u0e32\u0e21\u0e01\u0e0e D-M \u0e44\u0e14\u0e49\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07",
+      o: [
+        "kerusi baharu itu",
+        "itu kerusi baharu",
+        "baharu kerusi itu",
+        "itu baharu kerusi"
+      ],
+      exp: "\u0e15\u0e32\u0e21\u0e01\u0e0e D-M (Diterangkan-Menerangkan) \u0e04\u0e33\u0e19\u0e32\u0e21\u0e2b\u0e25\u0e31\u0e01 (kerusi) \u0e2d\u0e22\u0e39\u0e48\u0e2b\u0e19\u0e49\u0e32 \u0e15\u0e32\u0e21\u0e14\u0e49\u0e27\u0e22\u0e04\u0e38\u0e13\u0e28\u0e31\u0e1e\u0e17\u0e4c (baharu) \u0e41\u0e25\u0e30\u0e04\u0e33\u0e0a\u0e35\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30 (itu) \u0e1b\u0e34\u0e14\u0e17\u0e49\u0e32\u0e22"
+    },
+    {
+      id: "Q09",
+      type: "image",
+      svgType: "cat_under_table",
+      comp: "\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c\u0e41\u0e25\u0e30\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07 (Tatabahasa)",
+      bloom: "\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08",
+      diff: 1,
+      title: "\u0e08\u0e32\u0e01\u0e20\u0e32\u0e1e \u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32 (beg) \u0e27\u0e32\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e43\u0e14\u0e02\u0e2d\u0e07\u0e42\u0e15\u0e4a\u0e30 (meja)",
+      o: [
+        "Beg itu ada di bawah meja.",
+        "Beg itu ada di atas meja.",
+        "Beg itu ada di dalam almari.",
+        "Beg itu tergantung pada dinding."
+      ],
+      exp: "\u0e43\u0e19\u0e20\u0e32\u0e1e\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e15\u0e49\u0e42\u0e15\u0e4a\u0e30 \u0e08\u0e36\u0e07\u0e43\u0e0a\u0e49 di bawah meja"
+    },
+    {
+      id: "Q10",
+      type: "mc",
+      comp: "\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c\u0e41\u0e25\u0e30\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07 (Tatabahasa)",
+      bloom: "\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08",
+      diff: 2,
+      title: "\u0e25\u0e31\u0e01\u0e29\u0e13\u0e19\u0e32\u0e21 (Penjodoh Bilangan) \u0e43\u0e19\u0e02\u0e49\u0e2d\u0e43\u0e14\u0e08\u0e31\u0e1a\u0e04\u0e39\u0e48\u0e01\u0e31\u0e1a\u0e04\u0e33\u0e19\u0e32\u0e21\u0e44\u0e14\u0e49\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14",
+      o: [
+        "sebatang pen, sebuah almari, sekeping gambar",
+        "seekor pen, sebatang almari, sebuah gambar",
+        "sebuah pen, sekeping almari, sebatang gambar",
+        "sehelai pen, seekor almari, sebutir gambar"
+      ],
+      exp: "\u0e1b\u0e32\u0e01\u0e01\u0e32\u0e40\u0e1b\u0e47\u0e19\u0e41\u0e17\u0e48\u0e07\u0e43\u0e0a\u0e49 batang, \u0e15\u0e39\u0e49\u0e40\u0e1b\u0e47\u0e19\u0e27\u0e31\u0e15\u0e16\u0e38\u0e02\u0e19\u0e32\u0e14\u0e43\u0e2b\u0e0d\u0e48\u0e43\u0e0a\u0e49 buah, \u0e23\u0e39\u0e1b\u0e20\u0e32\u0e1e\u0e40\u0e1b\u0e47\u0e19\u0e41\u0e1c\u0e48\u0e19\u0e43\u0e0a\u0e49 keping"
+    },
+    {
+      id: "Q11",
+      type: "audio",
+      audioText: "Tolong tutup pintu dan buka tingkap bilik ini.",
+      comp: "\u0e01\u0e32\u0e23\u0e1f\u0e31\u0e07\u0e41\u0e25\u0e30\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04 (Audio)",
+      bloom: "\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08",
+      diff: 2,
+      title: "\u0e01\u0e14\u0e1f\u0e31\u0e07\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e04\u0e33\u0e2a\u0e31\u0e48\u0e07\u0e02\u0e2d\u0e23\u0e49\u0e2d\u0e07 \u0e41\u0e25\u0e49\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e01\u0e32\u0e23\u0e01\u0e23\u0e30\u0e17\u0e33\u0e17\u0e35\u0e48\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07",
+      o: [
+        "\u0e1b\u0e34\u0e14\u0e1b\u0e23\u0e30\u0e15\u0e39 \u0e41\u0e25\u0e30\u0e40\u0e1b\u0e34\u0e14\u0e2b\u0e19\u0e49\u0e32\u0e15\u0e48\u0e32\u0e07\u0e02\u0e2d\u0e07\u0e2b\u0e49\u0e2d\u0e07\u0e19\u0e35\u0e49",
+        "\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e23\u0e30\u0e15\u0e39 \u0e41\u0e25\u0e30\u0e1b\u0e34\u0e14\u0e2b\u0e19\u0e49\u0e32\u0e15\u0e48\u0e32\u0e07\u0e02\u0e2d\u0e07\u0e2b\u0e49\u0e2d\u0e07\u0e19\u0e35\u0e49",
+        "\u0e1b\u0e34\u0e14\u0e42\u0e04\u0e21\u0e44\u0e1f \u0e41\u0e25\u0e30\u0e40\u0e0a\u0e47\u0e14\u0e01\u0e23\u0e30\u0e08\u0e01\u0e40\u0e07\u0e32",
+        "\u0e1b\u0e34\u0e14\u0e15\u0e39\u0e49\u0e40\u0e2a\u0e37\u0e49\u0e2d\u0e1c\u0e49\u0e32 \u0e41\u0e25\u0e30\u0e01\u0e27\u0e32\u0e14\u0e1e\u0e37\u0e49\u0e19\u0e2b\u0e49\u0e2d\u0e07"
+      ],
+      exp: "tutup pintu = \u0e1b\u0e34\u0e14\u0e1b\u0e23\u0e30\u0e15\u0e39 \u0e41\u0e25\u0e30 buka tingkap = \u0e40\u0e1b\u0e34\u0e14\u0e2b\u0e19\u0e49\u0e32\u0e15\u0e48\u0e32\u0e07"
+    },
+    {
+      id: "Q12",
+      type: "mc",
+      comp: "\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c\u0e41\u0e25\u0e30\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07 (Tatabahasa)",
+      bloom: "\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08",
+      diff: 2,
+      title: "\u0e40\u0e2b\u0e15\u0e38\u0e43\u0e14\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04 'Ini ialah telefon pintar saya.' \u0e08\u0e36\u0e07\u0e43\u0e0a\u0e49 'ialah' \u0e41\u0e17\u0e19 'adalah'",
+      o: [
+        "\u0e40\u0e1e\u0e23\u0e32\u0e30\u0e04\u0e33\u0e17\u0e35\u0e48\u0e15\u0e32\u0e21\u0e2b\u0e25\u0e31\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e19\u0e32\u0e21\u0e27\u0e25\u0e35 (Frasa Nama)",
+        "\u0e40\u0e1e\u0e23\u0e32\u0e30\u0e04\u0e33\u0e17\u0e35\u0e48\u0e15\u0e32\u0e21\u0e2b\u0e25\u0e31\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e04\u0e33\u0e04\u0e38\u0e13\u0e28\u0e31\u0e1e\u0e17\u0e4c (Frasa Adjektif)",
+        "\u0e40\u0e1e\u0e23\u0e32\u0e30\u0e40\u0e1b\u0e47\u0e19\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e1b\u0e0f\u0e34\u0e40\u0e2a\u0e18\u0e40\u0e2a\u0e21\u0e2d",
+        "\u0e40\u0e1e\u0e23\u0e32\u0e30 telefon pintar \u0e40\u0e1b\u0e47\u0e19\u0e04\u0e33\u0e01\u0e23\u0e34\u0e22\u0e32"
+      ],
+      exp: "\u0e15\u0e32\u0e21\u0e2b\u0e25\u0e31\u0e01 Tatabahasa Dewan \u0e04\u0e33\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21 ialah \u0e43\u0e0a\u0e49\u0e2b\u0e19\u0e49\u0e32\u0e19\u0e32\u0e21\u0e27\u0e25\u0e35 (Frasa Nama) \u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19"
+    },
+    {
+      id: "Q13",
+      type: "mc",
+      comp: "\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c\u0e41\u0e25\u0e30\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07 (Tatabahasa)",
+      bloom: "\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08",
+      diff: 2,
+      title: "\u0e02\u0e49\u0e2d\u0e43\u0e14\u0e2a\u0e30\u0e01\u0e14\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e41\u0e25\u0e30\u0e04\u0e33\u0e1b\u0e23\u0e30\u0e2a\u0e21\u0e15\u0e32\u0e21\u0e1e\u0e08\u0e19\u0e32\u0e19\u0e38\u0e01\u0e23\u0e21 Kamus Dewan \u0e44\u0e14\u0e49\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e17\u0e38\u0e01\u0e04\u0e33",
+      o: [
+        "pensel, papan putih, tong sampah",
+        "pensil, papanputih, tongsampah",
+        "pensel, papanputih, tong sampah",
+        "pensil, papan putih, tong sampah"
+      ],
+      exp: "pensel \u0e43\u0e0a\u0e49\u0e2a\u0e23\u0e30 e \u0e41\u0e25\u0e30\u0e04\u0e33\u0e1b\u0e23\u0e30\u0e2a\u0e21 papan putih \u0e01\u0e31\u0e1a tong sampah \u0e15\u0e49\u0e2d\u0e07\u0e40\u0e27\u0e49\u0e19\u0e27\u0e23\u0e23\u0e04"
+    },
+    {
+      id: "Q14",
+      type: "mc",
+      comp: "\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e22\u0e38\u0e01\u0e15\u0e4c\u0e43\u0e0a\u0e49\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04 (Aplikasi)",
+      bloom: "\u0e1b\u0e23\u0e30\u0e22\u0e38\u0e01\u0e15\u0e4c",
+      diff: 2,
+      title: "\u0e2b\u0e32\u0e01\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e16\u0e32\u0e21\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e27\u0e48\u0e32 '\u0e01\u0e38\u0e0d\u0e41\u0e08\u0e2b\u0e49\u0e2d\u0e07\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19\u0e2d\u0e22\u0e39\u0e48\u0e17\u0e35\u0e48\u0e44\u0e2b\u0e19' \u0e04\u0e27\u0e23\u0e1e\u0e39\u0e14\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e44\u0e23",
+      o: [
+        "Di manakah kunci bilik saya?",
+        "Apakah kunci bilik saya?",
+        "Siapakah kunci bilik saya?",
+        "Berapakah kunci bilik saya?"
+      ],
+      exp: "\u0e01\u0e32\u0e23\u0e16\u0e32\u0e21\u0e2b\u0e32\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e0a\u0e49\u0e04\u0e33\u0e16\u0e32\u0e21 Di manakah (\u0e17\u0e35\u0e48\u0e44\u0e2b\u0e19)"
+    },
+    {
+      id: "Q15",
+      type: "image",
+      svgType: "clock_between",
+      comp: "\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e22\u0e38\u0e01\u0e15\u0e4c\u0e43\u0e0a\u0e49\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04 (Aplikasi)",
+      bloom: "\u0e1b\u0e23\u0e30\u0e22\u0e38\u0e01\u0e15\u0e4c",
+      diff: 2,
+      title: "\u0e08\u0e32\u0e01\u0e20\u0e32\u0e1e\u0e1c\u0e19\u0e31\u0e07\u0e2b\u0e49\u0e2d\u0e07 \u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e43\u0e14\u0e1a\u0e23\u0e23\u0e22\u0e32\u0e22\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e02\u0e2d\u0e07\u0e19\u0e32\u0e2c\u0e34\u0e01\u0e32\u0e44\u0e14\u0e49\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07",
+      o: [
+        "Jam dinding itu ada di antara dua keping gambar.",
+        "Jam dinding itu ada di bawah katil.",
+        "Jam dinding itu ada di dalam peti sejuk.",
+        "Jam dinding itu ada di luar tingkap."
+      ],
+      exp: "\u0e43\u0e19\u0e20\u0e32\u0e1e\u0e19\u0e32\u0e2c\u0e34\u0e01\u0e32\u0e41\u0e02\u0e27\u0e19\u0e2d\u0e22\u0e39\u0e48\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07 (di antara) \u0e23\u0e39\u0e1b\u0e20\u0e32\u0e1e 2 \u0e43\u0e1a"
+    },
+    {
+      id: "Q16",
+      type: "audio",
+      audioText: "Sila buang sampah ke dalam tong sampah di luar kelas.",
+      comp: "\u0e01\u0e32\u0e23\u0e1f\u0e31\u0e07\u0e41\u0e25\u0e30\u0e1b\u0e23\u0e30\u0e22\u0e38\u0e01\u0e15\u0e4c\u0e43\u0e0a\u0e49 (Audio)",
+      bloom: "\u0e1b\u0e23\u0e30\u0e22\u0e38\u0e01\u0e15\u0e4c",
+      diff: 2,
+      title: "\u0e1f\u0e31\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e32\u0e28\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e40\u0e23\u0e35\u0e22\u0e19\u0e41\u0e25\u0e49\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e27\u0e48\u0e32\u0e16\u0e31\u0e07\u0e02\u0e22\u0e30\u0e15\u0e31\u0e49\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e17\u0e35\u0e48\u0e43\u0e14",
+      o: [
+        "\u0e19\u0e2d\u0e01\u0e2b\u0e49\u0e2d\u0e07\u0e40\u0e23\u0e35\u0e22\u0e19 (di luar kelas)",
+        "\u0e43\u0e15\u0e49\u0e42\u0e15\u0e4a\u0e30\u0e2d\u0e32\u0e08\u0e32\u0e23\u0e22\u0e4c (di bawah meja pensyarah)",
+        "\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e19\u0e2d\u0e19 (di dalam bilik tidur)",
+        "\u0e02\u0e49\u0e32\u0e07\u0e15\u0e39\u0e49\u0e40\u0e22\u0e47\u0e19 (di sebelah peti sejuk)"
+      ],
+      exp: "\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e23\u0e30\u0e1a\u0e38\u0e27\u0e48\u0e32 tong sampah di luar kelas (\u0e16\u0e31\u0e07\u0e02\u0e22\u0e30\u0e19\u0e2d\u0e01\u0e2b\u0e49\u0e2d\u0e07\u0e40\u0e23\u0e35\u0e22\u0e19)"
+    },
+    {
+      id: "Q17",
+      type: "mc",
+      comp: "\u0e01\u0e32\u0e23\u0e27\u0e34\u0e40\u0e04\u0e23\u0e32\u0e30\u0e2b\u0e4c\u0e42\u0e04\u0e23\u0e07\u0e2a\u0e23\u0e49\u0e32\u0e07 (Analisis)",
+      bloom: "\u0e27\u0e34\u0e40\u0e04\u0e23\u0e32\u0e30\u0e2b\u0e4c",
+      diff: 3,
+      title: "\u0e02\u0e49\u0e2d\u0e43\u0e14\u0e41\u0e01\u0e49\u0e44\u0e02\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e17\u0e35\u0e48\u0e1c\u0e34\u0e14 'Ini adalah seekor meja baharu.' \u0e43\u0e2b\u0e49\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e15\u0e32\u0e21\u0e2b\u0e25\u0e31\u0e01\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c",
+      o: [
+        "Ini ialah sebuah meja baharu.",
+        "Ini ialah seekor meja baharu.",
+        "Ini adalah sebuah baharu meja.",
+        "Itu adalah sebatang meja baharu."
+      ],
+      exp: "\u0e15\u0e49\u0e2d\u0e07\u0e41\u0e01\u0e49\u0e2a\u0e2d\u0e07\u0e08\u0e38\u0e14: 1) \u0e43\u0e0a\u0e49 ialah \u0e2b\u0e19\u0e49\u0e32\u0e19\u0e32\u0e21\u0e27\u0e25\u0e35 \u0e41\u0e25\u0e30 2) \u0e43\u0e0a\u0e49\u0e25\u0e31\u0e01\u0e29\u0e13\u0e19\u0e32\u0e21 sebuah \u0e01\u0e31\u0e1a\u0e42\u0e15\u0e4a\u0e30 (meja)"
+    },
+    {
+      id: "Q18",
+      type: "mc",
+      comp: "\u0e01\u0e32\u0e23\u0e27\u0e34\u0e40\u0e04\u0e23\u0e32\u0e30\u0e2b\u0e4c\u0e1a\u0e17\u0e2d\u0e48\u0e32\u0e19 (Analisis)",
+      bloom: "\u0e27\u0e34\u0e40\u0e04\u0e23\u0e32\u0e30\u0e2b\u0e4c",
+      diff: 3,
+      title: "\u0e08\u0e32\u0e01\u0e1a\u0e17\u0e2a\u0e19\u0e17\u0e19\u0e32\u0e17\u0e35\u0e48 2 \u0e40\u0e2b\u0e15\u0e38\u0e43\u0e14\u0e41\u0e21\u0e48\u0e08\u0e36\u0e07\u0e43\u0e2b\u0e49\u0e19\u0e32\u0e1a\u0e34\u0e25\u0e32\u0e40\u0e01\u0e47\u0e1a\u0e1c\u0e49\u0e32\u0e2b\u0e48\u0e21 (selimut) \u0e44\u0e27\u0e49\u0e43\u0e19\u0e15\u0e39\u0e49\u0e40\u0e2a\u0e37\u0e49\u0e2d\u0e1c\u0e49\u0e32\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e19\u0e2d\u0e19\u0e43\u0e2b\u0e0d\u0e48",
+      o: [
+        "\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e08\u0e31\u0e14\u0e2b\u0e49\u0e2d\u0e07\u0e23\u0e31\u0e1a\u0e41\u0e02\u0e01\u0e43\u0e2b\u0e49\u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22\u0e15\u0e49\u0e2d\u0e19\u0e23\u0e31\u0e1a\u0e41\u0e02\u0e01\u0e43\u0e19\u0e27\u0e31\u0e19\u0e2e\u0e32\u0e23\u0e35\u0e23\u0e32\u0e22\u0e2d",
+        "\u0e40\u0e1e\u0e23\u0e32\u0e30\u0e15\u0e39\u0e49\u0e40\u0e22\u0e47\u0e19\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e04\u0e23\u0e31\u0e27\u0e40\u0e2a\u0e35\u0e22\u0e41\u0e25\u0e30\u0e44\u0e21\u0e48\u0e21\u0e35\u0e17\u0e35\u0e48\u0e40\u0e01\u0e47\u0e1a",
+        "\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e33\u0e1c\u0e49\u0e32\u0e2b\u0e48\u0e21\u0e44\u0e1b\u0e17\u0e34\u0e49\u0e07\u0e43\u0e19\u0e16\u0e31\u0e07\u0e02\u0e22\u0e30\u0e19\u0e2d\u0e01\u0e1a\u0e49\u0e32\u0e19",
+        "\u0e40\u0e1e\u0e23\u0e32\u0e30\u0e19\u0e32\u0e1a\u0e34\u0e25\u0e32\u0e17\u0e33\u0e08\u0e32\u0e19\u0e41\u0e25\u0e30\u0e41\u0e01\u0e49\u0e27\u0e41\u0e15\u0e01\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e23\u0e31\u0e1a\u0e41\u0e02\u0e01"
+      ],
+      exp: "\u0e43\u0e19\u0e1a\u0e17\u0e2a\u0e19\u0e17\u0e19\u0e32\u0e17\u0e35\u0e48 2 \u0e41\u0e21\u0e48\u0e43\u0e2b\u0e49\u0e0a\u0e48\u0e27\u0e22\u0e08\u0e31\u0e14\u0e2b\u0e49\u0e2d\u0e07\u0e23\u0e31\u0e1a\u0e41\u0e02\u0e01\u0e01\u0e48\u0e2d\u0e19\u0e41\u0e02\u0e01\u0e21\u0e32\u0e43\u0e19\u0e27\u0e31\u0e19\u0e2e\u0e32\u0e23\u0e35\u0e23\u0e32\u0e22\u0e2d"
+    },
+    {
+      id: "Q19",
+      type: "mc",
+      comp: "\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19\u0e41\u0e25\u0e30\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e43\u0e0a\u0e49 (Evaluasi)",
+      bloom: "\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19",
+      diff: 3,
+      title: "\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e43\u0e14\u0e15\u0e48\u0e2d\u0e44\u0e1b\u0e19\u0e35\u0e49\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e2a\u0e21\u0e1a\u0e39\u0e23\u0e13\u0e4c\u0e17\u0e31\u0e49\u0e07\u0e01\u0e32\u0e23\u0e2a\u0e30\u0e01\u0e14\u0e04\u0e33 \u0e01\u0e32\u0e23\u0e40\u0e27\u0e49\u0e19\u0e27\u0e23\u0e23\u0e04 \u0e41\u0e25\u0e30\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c",
+      o: [
+        "Dompet dan kunci saya ada di dalam beg hitam itu.",
+        "Dompet dan kunci saya ada didalam itu beg hitam.",
+        "Dompet dan kunci saya ialah di dalam beg hitam itu.",
+        "Dompet dan kunci saya ada di-dalam beg hitam itu."
+      ],
+      exp: "\u0e43\u0e0a\u0e49 kata pemeri 'ada' \u0e2b\u0e19\u0e49\u0e32\u0e1a\u0e38\u0e1e\u0e1a\u0e17 'di dalam' (\u0e40\u0e27\u0e49\u0e19\u0e27\u0e23\u0e23\u0e04) \u0e41\u0e25\u0e30\u0e40\u0e23\u0e35\u0e22\u0e07 'beg hitam itu' \u0e15\u0e32\u0e21\u0e01\u0e0e D-M \u0e44\u0e14\u0e49\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07"
+    },
+    {
+      id: "Q20",
+      type: "mc",
+      comp: "\u0e01\u0e32\u0e23\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04 (Sintesis)",
+      bloom: "\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e2a\u0e23\u0e23\u0e04\u0e4c",
+      diff: 3,
+      title: "\u0e02\u0e49\u0e2d\u0e43\u0e14\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e17\u0e35\u0e48\u0e2a\u0e21\u0e1a\u0e39\u0e23\u0e13\u0e4c\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32 '\u0e2b\u0e21\u0e2d\u0e19\u0e41\u0e25\u0e30\u0e1c\u0e49\u0e32\u0e2b\u0e48\u0e21\u0e2d\u0e22\u0e39\u0e48\u0e1a\u0e19\u0e40\u0e15\u0e35\u0e22\u0e07\u0e19\u0e2d\u0e19'",
+      o: [
+        "Bantal dan selimut ada di atas katil.",
+        "Bantal dan selimut ada diatas katil.",
+        "Katil dan bantal ada di bawah selimut.",
+        "Cermin dan lampu ada di dalam katil."
+      ],
+      exp: "\u0e43\u0e0a\u0e49\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c bantal (\u0e2b\u0e21\u0e2d\u0e19), selimut (\u0e1c\u0e49\u0e32\u0e2b\u0e48\u0e21), katil (\u0e40\u0e15\u0e35\u0e22\u0e07) \u0e41\u0e25\u0e30\u0e04\u0e33\u0e1a\u0e38\u0e1e\u0e17 di atas (\u0e40\u0e27\u0e49\u0e19\u0e27\u0e23\u0e23\u0e04) \u0e44\u0e14\u0e49\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e15\u0e32\u0e21\u0e2b\u0e25\u0e31\u0e01\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c"
+    }
+  ];
+
+  function renderQuestionVisual(q) {
+    if (q.type === "audio") {
+      return "<div class='u7-audio-box'><button type='button' class='u7-btn u7-btn-secondary' onclick='window.u7PlayText(\"" + u7Esc(q.audioText) + "\")'>\ud83d\udd0a \u0e01\u0e14\u0e1f\u0e31\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e42\u0e08\u0e17\u0e22\u0e4c</button>" +
+        "<button type='button' class='u7-btn u7-btn-outline u7-btn-sm' onclick='window.u7StopAudio()'>\u23f9 \u0e2b\u0e22\u0e38\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07</button>" +
+        "<label>\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07: <input type='range' min='0' max='1' step='0.1' value='" + state.ttsVol + "' onchange='window.u7SetTtsVol(this.value)' /></label></div>";
+    }
+    if (q.type === "image") {
+      if (q.svgType === "umbrella") {
+        return "<svg class='u7-svg-scene' style='max-width:300px;' viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg'>" +
+          "<path d='M 30 85 A 90 65 0 0 1 210 85 Z' fill='#0284c7'/>" +
+          "<line x1='120' y1='85' x2='120' y2='140' stroke='#78350f' stroke-width='5'/>" +
+          "<path d='M 120 140 A 10 10 0 0 1 102 140' fill='none' stroke='#78350f' stroke-width='5'/></svg>";
+      }
+      if (q.svgType === "cat_under_table") {
+        return "<svg class='u7-svg-scene' style='max-width:340px;' viewBox='0 0 300 160' xmlns='http://www.w3.org/2000/svg'>" +
+          "<rect x='50' y='45' width='200' height='14' fill='#b45309'/>" +
+          "<rect x='65' y='59' width='12' height='80' fill='#78350f'/>" +
+          "<rect x='223' y='59' width='12' height='80' fill='#78350f'/>" +
+          "<rect x='125' y='95' width='50' height='38' rx='6' fill='#0f766e'/>" +
+          "<path d='M 138 95 A 12 10 0 0 1 162 95' fill='none' stroke='#0f766e' stroke-width='4'/>" +
+          "<text x='150' y='118' font-size='11' text-anchor='middle' fill='#fff'>beg</text></svg>";
+      }
+      if (q.svgType === "clock_between") {
+        return "<svg class='u7-svg-scene' style='max-width:380px;' viewBox='0 0 360 140' xmlns='http://www.w3.org/2000/svg'>" +
+          "<rect x='30' y='30' width='75' height='75' fill='#e0f2fe' stroke='#0369a1' stroke-width='3'/>" +
+          "<text x='67' y='72' font-size='12' text-anchor='middle' fill='#0369a1'>gambar 1</text>" +
+          "<circle cx='180' cy='68' r='32' fill='#fef3c7' stroke='#d97706' stroke-width='3'/>" +
+          "<line x1='180' y1='68' x2='180' y2='48' stroke='#92400e' stroke-width='3'/>" +
+          "<line x1='180' y1='68' x2='196' y2='68' stroke='#92400e' stroke-width='3'/>" +
+          "<rect x='255' y='30' width='75' height='75' fill='#e0f2fe' stroke='#0369a1' stroke-width='3'/>" +
+          "<text x='292' y='72' font-size='12' text-anchor='middle' fill='#0369a1'>gambar 2</text></svg>";
+      }
+    }
+    return "";
+  }
+
+  function shuffleArray(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function buildQuizSet(stage) {
+    var baseList = Q_BANK.slice();
+    if (stage === "Practice" || stage === "Post-test") {
+      baseList = shuffleArray(baseList);
+    }
+    return baseList.map(function(q) {
+      var correctText = q.o[0];
+      var shuffledOpts = shuffleArray(q.o);
+      return {
+        id: q.id,
+        type: q.type,
+        audioText: q.audioText || "",
+        svgType: q.svgType || "",
+        comp: q.comp,
+        bloom: q.bloom,
+        diff: q.diff,
+        title: q.title,
+        options: shuffledOpts,
+        correctAns: correctText,
+        exp: q.exp
+      };
+    });
+  }
+
+  function renderGateNav() {
+    var nav = document.getElementById("u7GateNav");
+    if (!nav) return;
+    var p = u7GetProgress(state.sid);
+    var stages = [
+      { key: "Pre-test", label: "1. Pre-test", desc: p.preDone ? "\u2705 \u0e17\u0e33\u0e41\u0e25\u0e49\u0e27 (" + p.preScore + "/20)" : "\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a\u0e17\u0e33\u0e01\u0e48\u0e2d\u0e19\u0e40\u0e23\u0e35\u0e22\u0e19", locked: false, done: p.preDone },
+      { key: "Self-study", label: "2. Self-study", desc: p.studyDone ? "\u2705 \u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e41\u0e25\u0e49\u0e27 (" + p.studySec + "s)" : (p.preDone ? "\u0e28\u0e36\u0e01\u0e29\u0e32\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32 20 \u0e2b\u0e19\u0e49\u0e32" : "\ud83d\udd12 \u0e23\u0e2d Pre-test"), locked: !p.preDone, done: p.studyDone },
+      { key: "Practice", label: "3. Practice", desc: p.practiceDone ? "\u2705 \u0e1d\u0e36\u0e01\u0e41\u0e25\u0e49\u0e27 (" + p.practiceScore + "/20)" : (p.studyDone ? "\u0e1d\u0e36\u0e01\u0e17\u0e33\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e44\u0e21\u0e48\u0e08\u0e33\u0e01\u0e31\u0e14" : "\ud83d\udd12 \u0e23\u0e2d Self-study"), locked: !p.studyDone, done: p.practiceDone },
+      { key: "Post-test", label: "4. Post-test", desc: p.postDone ? "\u2705 \u0e2a\u0e2d\u0e1a\u0e41\u0e25\u0e49\u0e27 (" + p.postScore + "/20)" : (p.postUnlocked ? "\u0e1b\u0e25\u0e14\u0e25\u0e47\u0e2d\u0e01\u0e41\u0e25\u0e49\u0e27 (\u0e15\u0e49\u0e2d\u0e07\u0e43\u0e2b\u0e49\u0e04\u0e23\u0e39\u0e43\u0e2a\u0e48\u0e23\u0e2b\u0e31\u0e2a)" : "\ud83d\udd12 \u0e23\u0e2d Self-study"), locked: !p.postUnlocked, done: p.postDone }
+    ];
+    var html = "";
+    for (var i = 0; i < stages.length; i++) {
+      var st = stages[i];
+      var cls = "u7-gate-tab" + (state.activeStage === st.key ? " active" : "") + (st.done ? " done" : "") + (st.locked ? " locked" : "");
+      html += "<button type='button' class='" + cls + "' onclick='window.u7SwitchStage(\"" + st.key + "\")'>";
+      html += "<span class='u7-gate-title'>" + st.label + "</span>";
+      html += "<span class='u7-gate-status'>" + st.desc + "</span>";
+      html += "</button>";
+    }
+    nav.innerHTML = html;
+  }
+
+  function renderIdentityForm(stageLabel) {
+    var last = u7GetLastUser();
+    var sidVal = state.sid || last.id || "";
+    var nameVal = state.fullName || last.name || "";
+    return "<div class='u7-card'>" +
+      "<h3>\u0e25\u0e07\u0e17\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e19\u0e1c\u0e39\u0e49\u0e40\u0e23\u0e35\u0e22\u0e19\u0e01\u0e48\u0e2d\u0e19\u0e40\u0e23\u0e34\u0e48\u0e21: " + u7Esc(stageLabel) + "</h3>" +
+      "<div class='u7-form-row'>" +
+      "<div><label><strong>\u0e23\u0e2b\u0e31\u0e2a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32 (Student ID) *</strong></label><input type='text' id='u7InpSid' class='u7-input' placeholder='\u0e40\u0e0a\u0e48\u0e19 67123456' value='" + u7Esc(sidVal) + "' /></div>" +
+      "<div><label><strong>\u0e0a\u0e37\u0e48\u0e2d-\u0e19\u0e32\u0e21\u0e2a\u0e01\u0e38\u0e25 (Full Name) *</strong></label><input type='text' id='u7InpName' class='u7-input' placeholder='\u0e40\u0e0a\u0e48\u0e19 \u0e19\u0e32\u0e22\u0e2a\u0e21\u0e0a\u0e32\u0e22 \u0e43\u0e08\u0e14\u0e35' value='" + u7Esc(nameVal) + "' /></div>" +
+      "</div>" +
+      "<button type='button' class='u7-btn u7-btn-primary' id='u7BtnStartStage'>\u25b6 \u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e41\u0e25\u0e30\u0e40\u0e23\u0e34\u0e48\u0e21" + u7Esc(stageLabel) + "</button>" +
+      "<div id='u7FormErr' style='color:#b91c1c;margin-top:8px;font-weight:600;'></div>" +
+      "</div>";
+  }
+
+  function renderStudyView() {
+    var main = document.getElementById("u7MainView");
+    var p = u7GetProgress(state.sid);
+    if (!state.sid || !state.fullName) {
+      main.innerHTML = renderIdentityForm("Self-study (\u0e40\u0e23\u0e35\u0e22\u0e19\u0e14\u0e49\u0e27\u0e22\u0e15\u0e19\u0e40\u0e2d\u0e07 20 \u0e2b\u0e19\u0e49\u0e32)");
+      bindIdentityForm("Self-study");
+      return;
+    }
+    if (!p.preDone) {
+      main.innerHTML = "<div class='u7-card' style='border-color:#d97706;background:#fffbeb;'>" +
+        "<h3>\ud83d\udd12 \u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e40\u0e02\u0e49\u0e32\u0e2a\u0e39\u0e48\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19\u0e44\u0e14\u0e49</h3>" +
+        "<p>\u0e01\u0e23\u0e38\u0e13\u0e32\u0e17\u0e33\u0e41\u0e1a\u0e1a\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e01\u0e48\u0e2d\u0e19\u0e40\u0e23\u0e35\u0e22\u0e19 (<strong>Pre-test</strong>) \u0e43\u0e2b\u0e49\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e2a\u0e34\u0e49\u0e19\u0e01\u0e48\u0e2d\u0e19 \u0e23\u0e30\u0e1a\u0e1a\u0e08\u0e36\u0e07\u0e08\u0e30\u0e1b\u0e25\u0e14\u0e25\u0e47\u0e2d\u0e01\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32 Self-study \u0e17\u0e31\u0e49\u0e07 20 \u0e2b\u0e19\u0e49\u0e32\u0e43\u0e2b\u0e49\u0e04\u0e23\u0e31\u0e1a</p>" +
+        "<button type='button' class='u7-btn u7-btn-primary' onclick='window.u7SwitchStage(\"Pre-test\")'>\u27a1 \u0e44\u0e1b\u0e17\u0e33 Pre-test \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49</button></div>";
+      return;
+    }
+
+    p.visited[state.currentPage] = true;
+    u7SaveProgress(state.sid, state.fullName, p);
+
+    var m = Math.floor(state.studySeconds / 60);
+    var s = state.studySeconds % 60;
+    var clockStr = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+
+    var dots = "<div class='u7-page-dots'>";
+    for (var i = 1; i <= 20; i++) {
+      var dCls = "u7-dot" + (i === state.currentPage ? " active" : (p.visited[i] ? " visited" : ""));
+      dots += "<button type='button' class='" + dCls + "' onclick='window.u7GoPage(" + i + ")'>" + i + "</button>";
+    }
+    dots += "</div>";
+
+    var html = "<div class='u7-page-bar'>" +
+      "<div><strong>\u0e1c\u0e39\u0e49\u0e40\u0e23\u0e35\u0e22\u0e19:</strong> " + u7Esc(state.fullName) + " (" + u7Esc(state.sid) + ")</div>" +
+      "<div><strong>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 " + state.currentPage + " / 20</strong> · \u23f1 \u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19: <span id='u7StudyClock'>" + clockStr + "</span></div>" +
+      "</div>" + dots + "<div class='u7-card'>" + renderPageContent(state.currentPage) + "</div>" +
+      "<div style='display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;'>" +
+      "<button type='button' class='u7-btn u7-btn-outline' " + (state.currentPage <= 1 ? "disabled" : "") + " onclick='window.u7GoPage(" + (state.currentPage - 1) + ")'>\u2b05 \u0e2b\u0e19\u0e49\u0e32\u0e01\u0e48\u0e2d\u0e19\u0e2b\u0e19\u0e49\u0e32</button>" +
+      "<button type='button' class='u7-btn u7-btn-primary' " + (state.currentPage >= 20 ? "disabled" : "") + " onclick='window.u7GoPage(" + (state.currentPage + 1) + ")'>\u0e2b\u0e19\u0e49\u0e32\u0e16\u0e31\u0e14\u0e44\u0e1b \u27a1</button>" +
+      "</div>";
+
+    main.innerHTML = html;
+
+    var btnSave = document.getElementById("u7BtnSaveSelfStudy");
+    if (btnSave) {
+      btnSave.onclick = function() {
+        var curP = u7GetProgress(state.sid);
+        var duration = Math.max(1, state.studySeconds);
+        curP.studyDone = true;
+        curP.studySec = duration;
+        curP.postUnlocked = true;
+        curP.attempts["Self-study"] = (curP.attempts["Self-study"] || 0) + 1;
+        u7SaveProgress(state.sid, state.fullName, curP);
+        renderGateNav();
+
+        var now = new Date();
+        u7SendToSheets({
+          timestamp: now.toISOString(),
+          studentId: state.sid,
+          fullName: state.fullName,
+          lesson: LESSON,
+          testType: "Self-study",
+          score: Object.keys(curP.visited || {}).length,
+          total: 20,
+          percentage: Math.round((Object.keys(curP.visited || {}).length / 20) * 100),
+          attempt: curP.attempts["Self-study"],
+          durationSec: duration,
+          device: u7DeviceType(),
+          wrongTopics: "\u0e28\u0e36\u0e01\u0e29\u0e32\u0e14\u0e49\u0e27\u0e22\u0e15\u0e19\u0e40\u0e2d\u0e07\u0e04\u0e23\u0e1a\u0e15\u0e32\u0e21\u0e02\u0e31\u0e49\u0e19\u0e15\u0e2d\u0e19",
+          rawAnswersJson: JSON.stringify({ visitedPages: Object.keys(curP.visited || {}), studySec: duration })
+        });
+
+        var fb = document.getElementById("u7SelfStudyFeedback");
+        if (fb) {
+          fb.innerHTML = "<div class='u7-card' style='background:#ffffff;border-color:#0f766e;'>" +
+            "<p style='color:#15803d;font-weight:700;'>\u2705 \u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25 Self-study (" + duration + " \u0e27\u0e34\u0e19\u0e32\u0e17\u0e35) \u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22\u0e41\u0e25\u0e49\u0e27!</p>" +
+            "<div style='display:flex;gap:10px;flex-wrap:wrap;'>" +
+            "<button type='button' class='u7-btn u7-btn-secondary' onclick='window.u7SwitchStage(\"Practice\")'>\ud83c\udfaf \u0e44\u0e1b\u0e1d\u0e36\u0e01\u0e17\u0e33 Practice</button>" +
+            "<button type='button' class='u7-btn u7-btn-accent' onclick='window.u7SwitchStage(\"Post-test\")'>\ud83d\udcdd \u0e44\u0e1b\u0e17\u0e33 Post-test (\u0e15\u0e49\u0e2d\u0e07\u0e43\u0e2b\u0e49\u0e04\u0e23\u0e39\u0e43\u0e2a\u0e48\u0e23\u0e2b\u0e31\u0e2a)</button>" +
+            "</div></div>";
+        }
+      };
+    }
+  }
+
+  function renderQuizView() {
+    var main = document.getElementById("u7MainView");
+    var stage = state.activeStage;
+    var p = u7GetProgress(state.sid);
+
+    if ((stage === "Practice" || stage === "Post-test") && (!state.sid || !p.studyDone)) {
+      main.innerHTML = "<div class='u7-card' style='border-color:#d97706;background:#fffbeb;'>" +
+        "<h3>\ud83d\udd12 \u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e1b\u0e25\u0e14\u0e25\u0e47\u0e2d\u0e01\u0e14\u0e48\u0e32\u0e19 " + u7Esc(stage) + "</h3>" +
+        "<p>\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e15\u0e49\u0e2d\u0e07\u0e17\u0e33 <strong>Pre-test</strong> \u0e41\u0e25\u0e30\u0e01\u0e14\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19\u0e43\u0e19\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 20 \u0e02\u0e2d\u0e07 <strong>Self-study</strong> \u0e43\u0e2b\u0e49\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e2a\u0e34\u0e49\u0e19\u0e01\u0e48\u0e2d\u0e19\u0e04\u0e23\u0e31\u0e1a</p>" +
+        "<button type='button' class='u7-btn u7-btn-primary' onclick='window.u7SwitchStage(\"" + (!p.preDone ? "Pre-test" : "Self-study") + "\")'>\u27a1 \u0e44\u0e1b\u0e22\u0e31\u0e07\u0e02\u0e31\u0e49\u0e19\u0e15\u0e2d\u0e19\u0e01\u0e48\u0e2d\u0e19\u0e2b\u0e19\u0e49\u0e32</button></div>";
+      return;
+    }
+
+    if (!state.quizActive && !state.quizSubmitted) {
+      var extraPassHtml = "";
+      if (stage === "Post-test") {
+        extraPassHtml = "<div style='margin-bottom:12px;'><label><strong>\ud83d\udd11 \u0e23\u0e2b\u0e31\u0e2a\u0e1c\u0e48\u0e32\u0e19 Post-test (\u0e04\u0e23\u0e39\u0e1c\u0e39\u0e49\u0e2a\u0e2d\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e1c\u0e39\u0e49\u0e1b\u0e49\u0e2d\u0e19 - 6 \u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23) *</strong></label>" +
+          "<input type='password' id='u7InpPostPass' class='u7-input' placeholder='\u0e43\u0e2a\u0e48\u0e23\u0e2b\u0e31\u0e2a\u0e1c\u0e48\u0e32\u0e19\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e1a\u0e38\u0e04\u0e04\u0e25 6 \u0e15\u0e31\u0e27' />" +
+          "<small style='color:#64748b;'>*\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e2b\u0e15\u0e38: \u0e23\u0e2b\u0e31\u0e2a\u0e1c\u0e48\u0e32\u0e19\u0e1c\u0e39\u0e01\u0e01\u0e31\u0e1a\u0e23\u0e2b\u0e31\u0e2a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e41\u0e15\u0e48\u0e25\u0e30\u0e04\u0e19 ([\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e1c\u0e39\u0e49\u0e2a\u0e2d\u0e19\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a: " + u7Esc(u7GenPass6(state.sid)) + "])</small></div>";
+      }
+      var last = u7GetLastUser();
+      var sidVal = state.sid || last.id || "";
+      var nameVal = state.fullName || last.name || "";
+      var preWarn = (stage === "Pre-test" && p.preDone) ? "<div class='u7-encourage-box'><strong>\u2139\ufe0f \u0e04\u0e38\u0e13\u0e44\u0e14\u0e49\u0e17\u0e33 Pre-test \u0e44\u0e1b\u0e41\u0e25\u0e49\u0e27 (" + p.preScore + "/20 \u0e04\u0e30\u0e41\u0e19\u0e19)</strong> \u0e17\u0e33\u0e44\u0e14\u0e49\u0e40\u0e1e\u0e35\u0e22\u0e07\u0e04\u0e23\u0e31\u0e49\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27 \u0e01\u0e23\u0e38\u0e13\u0e32\u0e44\u0e1b\u0e22\u0e31\u0e07\u0e02\u0e31\u0e49\u0e19\u0e15\u0e2d\u0e19 Self-study \u0e2b\u0e23\u0e37\u0e2d Practice \u0e04\u0e23\u0e31\u0e1a</div>" : "";
+
+      main.innerHTML = preWarn + "<div class='u7-card'>" +
+        "<h3>\ud83d\udcdd \u0e41\u0e1a\u0e1a\u0e17\u0e14\u0e2a\u0e2d\u0e1a: " + u7Esc(stage) + " (20 \u0e02\u0e49\u0e2d)</h3>" +
+        "<div class='u7-form-row'>" +
+        "<div><label><strong>\u0e23\u0e2b\u0e31\u0e2a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32 (Student ID) *</strong></label><input type='text' id='u7InpSid' class='u7-input' value='" + u7Esc(sidVal) + "' /></div>" +
+        "<div><label><strong>\u0e0a\u0e37\u0e48\u0e2d-\u0e19\u0e32\u0e21\u0e2a\u0e01\u0e38\u0e25 (Full Name) *</strong></label><input type='text' id='u7InpName' class='u7-input' value='" + u7Esc(nameVal) + "' /></div>" +
+        "</div>" + extraPassHtml +
+        "<button type='button' class='u7-btn u7-btn-primary' id='u7BtnLaunchQuiz'" + ((stage === "Pre-test" && p.preDone) ? " disabled" : "") + ">\ud83d\ude80 \u0e40\u0e23\u0e34\u0e48\u0e21\u0e17\u0e33\u0e41\u0e1a\u0e1a\u0e17\u0e14\u0e2a\u0e2d\u0e1a " + u7Esc(stage) + "</button>" +
+        "<div id='u7FormErr' style='color:#b91c1c;margin-top:8px;font-weight:600;'></div></div>";
+
+      var btnLaunch = document.getElementById("u7BtnLaunchQuiz");
+      if (btnLaunch) {
+        btnLaunch.onclick = function() {
+          var sVal = (document.getElementById("u7InpSid").value || "").trim();
+          var nVal = (document.getElementById("u7InpName").value || "").trim();
+          var errEl = document.getElementById("u7FormErr");
+          if (!sVal || !nVal) {
+            errEl.textContent = "\u0e01\u0e23\u0e38\u0e13\u0e32\u0e01\u0e23\u0e2d\u0e01\u0e23\u0e2b\u0e31\u0e2a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e41\u0e25\u0e30\u0e0a\u0e37\u0e48\u0e2d-\u0e19\u0e32\u0e21\u0e2a\u0e01\u0e38\u0e25\u0e43\u0e2b\u0e49\u0e04\u0e23\u0e1a\u0e16\u0e49\u0e27\u0e19";
+            return;
+          }
+          var curP = u7GetProgress(sVal);
+          if (stage === "Pre-test" && curP.preDone) {
+            errEl.textContent = "\u0e23\u0e2b\u0e31\u0e2a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e19\u0e35\u0e49\u0e17\u0e33 Pre-test \u0e44\u0e1b\u0e41\u0e25\u0e49\u0e27 \u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e17\u0e33\u0e0b\u0e49\u0e33\u0e44\u0e14\u0e49";
+            return;
+          }
+          if (stage === "Post-test") {
+            var passInp = (document.getElementById("u7InpPostPass").value || "").trim();
+            var expected = u7GenPass6(sVal);
+            if (passInp !== expected) {
+              errEl.textContent = "\u0e23\u0e2b\u0e31\u0e2a\u0e1c\u0e48\u0e32\u0e19 Post-test \u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07 \u0e01\u0e23\u0e38\u0e13\u0e32\u0e43\u0e2b\u0e49\u0e04\u0e23\u0e39\u0e1c\u0e39\u0e49\u0e2a\u0e2d\u0e19\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e23\u0e2b\u0e31\u0e2a\u0e1c\u0e48\u0e32\u0e19 6 \u0e15\u0e31\u0e27\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13";
+              return;
+            }
+          }
+          state.sid = sVal;
+          state.fullName = nVal;
+          u7SaveProgress(sVal, nVal, curP);
+          state.quizQuestions = buildQuizSet(stage);
+          state.quizIndex = 0;
+          state.quizAnswers = {};
+          state.quizStartTime = Date.now();
+          state.quizActive = true;
+          state.quizSubmitted = false;
+          state.hearts = 5;
+          state.coins = 0;
+          state.streak = 0;
+          state.difficultyTier = 1;
+          renderGateNav();
+          renderQuizView();
+        };
+      }
+      return;
+    }
+
+    if (state.quizSubmitted && state.quizLastResult) {
+      renderQuizResultScreen();
+      return;
+    }
+
+    var q = state.quizQuestions[state.quizIndex];
+    var chosen = state.quizAnswers[state.quizIndex];
+    var hud = "<div class='u7-hud'>" +
+      "<div><strong>" + u7Esc(stage) + "</strong> · \u0e02\u0e49\u0e2d\u0e17\u0e35\u0e48 " + (state.quizIndex + 1) + " / 20</div>" +
+      "<div>\u2764\ufe0f " + state.hearts + " | \ud83e\ude99 " + state.coins + " | \ud83d\udd25 Streak: " + state.streak + " | \u0e23\u0e30\u0e14\u0e31\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e22\u0e32\u0e01: " + q.diff + "</div>" +
+      "</div>";
+
+    var optsHtml = "";
+    for (var i = 0; i < q.options.length; i++) {
+      var optText = q.options[i];
+      var oCls = "u7-opt" + (chosen === optText ? " selected" : "");
+      if (stage === "Practice" && chosen !== undefined) {
+        if (optText === q.correctAns) oCls += " correct";
+        else if (optText === chosen) oCls += " wrong";
+      }
+      optsHtml += "<button type='button' class='" + oCls + "' onclick='window.u7SelectOpt(" + i + ")'>" +
+        String.fromCharCode(65 + i) + ". " + u7Esc(optText) + "</button>";
+    }
+
+    var practiceFb = "";
+    if (stage === "Practice" && chosen !== undefined) {
+      var isOk = chosen === q.correctAns;
+      practiceFb = "<div class='u7-card' style='margin-top:10px;background:" + (isOk ? "#f0fdf4" : "#fef2f2") + ";border-color:" + (isOk ? "#16a34a" : "#dc2626") + ";'>" +
+        "<strong>" + (isOk ? "\u2705 \u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07!" : "\u274c \u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07") + "</strong> " +
+        "\u0e40\u0e09\u0e25\u0e22: <strong>" + u7Esc(q.correctAns) + "</strong><br/>" +
+        "<span>\u0e2b\u0e25\u0e31\u0e01\u0e40\u0e2b\u0e15\u0e38\u0e1c\u0e25: " + u7Esc(q.exp) + "</span></div>";
+    }
+
+    var answeredCount = Object.keys(state.quizAnswers).length;
+    var navBtns = "<div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;'>" +
+      "<button type='button' class='u7-btn u7-btn-outline' " + (state.quizIndex <= 0 ? "disabled" : "") + " onclick='window.u7NavQuiz(-1)'>\u2b05 \u0e02\u0e49\u0e2d\u0e01\u0e48\u0e2d\u0e19\u0e2b\u0e19\u0e49\u0e32</button>" +
+      "<span>\u0e15\u0e2d\u0e1a\u0e41\u0e25\u0e49\u0e27 " + answeredCount + " / 20 \u0e02\u0e49\u0e2d</span>";
+    if (state.quizIndex < 19) {
+      navBtns += "<button type='button' class='u7-btn u7-btn-primary' onclick='window.u7NavQuiz(1)'>\u0e02\u0e49\u0e2d\u0e16\u0e31\u0e14\u0e44\u0e1b \u27a1</button>";
+    } else {
+      navBtns += "<button type='button' class='u7-btn u7-btn-accent' id='u7BtnSubmitQuiz'>\u2705 \u0e2a\u0e48\u0e07\u0e04\u0e33\u0e15\u0e2d\u0e1a\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14</button>";
+    }
+    navBtns += "</div>";
+
+    main.innerHTML = hud + "<div class='u7-q-card'>" +
+      "<div style='margin-bottom:6px;'><span class='u7-badge u7-badge-info'>" + u7Esc(q.comp) + "</span> <span class='u7-badge u7-badge-warn'>Bloom: " + u7Esc(q.bloom) + "</span></div>" +
+      "<h3>" + (state.quizIndex + 1) + ". " + u7Esc(q.title) + "</h3>" +
+      renderQuestionVisual(q) + optsHtml + practiceFb + navBtns +
+      "<div id='u7SubmitWarn' style='color:#b91c1c;margin-top:8px;font-weight:600;'></div></div>";
+
+    var btnSub = document.getElementById("u7BtnSubmitQuiz");
+    if (btnSub) {
+      btnSub.onclick = function() {
+        if (Object.keys(state.quizAnswers).length < 20) {
+          document.getElementById("u7SubmitWarn").textContent = "\u0e01\u0e23\u0e38\u0e13\u0e32\u0e15\u0e2d\u0e1a\u0e04\u0e33\u0e16\u0e32\u0e21\u0e43\u0e2b\u0e49\u0e04\u0e23\u0e1a\u0e17\u0e31\u0e49\u0e07 20 \u0e02\u0e49\u0e2d\u0e01\u0e48\u0e2d\u0e19\u0e01\u0e14\u0e2a\u0e48\u0e07 (\u0e22\u0e31\u0e07\u0e40\u0e2b\u0e25\u0e37\u0e2d " + (20 - Object.keys(state.quizAnswers).length) + " \u0e02\u0e49\u0e2d)";
+          return;
+        }
+        finalizeQuizSubmission();
+      };
+    }
+  }
+
+  function finalizeQuizSubmission() {
+    var stage = state.activeStage;
+    var duration = Math.max(1, Math.round((Date.now() - state.quizStartTime) / 1000));
+    var score = 0;
+    var compStats = {};
+    var wrongList = [];
+    var rawLog = [];
+
+    for (var i = 0; i < state.quizQuestions.length; i++) {
+      var q = state.quizQuestions[i];
+      var userAns = state.quizAnswers[i] || "";
+      var isCorrect = userAns === q.correctAns;
+      if (!compStats[q.comp]) compStats[q.comp] = { ok: 0, total: 0 };
+      compStats[q.comp].total++;
+      if (isCorrect) {
+        score++;
+        compStats[q.comp].ok++;
+      } else {
+        wrongList.push({
+          id: q.id,
+          title: q.title,
+          comp: q.comp,
+          userAns: userAns,
+          correctAns: q.correctAns,
+          exp: q.exp
+        });
+      }
+      rawLog.push({ id: q.id, userAns: userAns, correctAns: q.correctAns, ok: isCorrect });
+    }
+
+    var pct = Math.round((score / 20) * 100);
+    var p = u7GetProgress(state.sid);
+    p.attempts[stage] = (p.attempts[stage] || 0) + 1;
+    if (stage === "Pre-test") {
+      p.preDone = true;
+      p.preScore = score;
+      p.preWrong = wrongList;
+    } else if (stage === "Practice") {
+      p.practiceDone = true;
+      p.practiceScore = score;
+    } else if (stage === "Post-test") {
+      p.postDone = true;
+      p.postScore = score;
+    }
+    u7SaveProgress(state.sid, state.fullName, p);
+
+    var wrongTopicsStr = wrongList.length === 0 ? "\u0e44\u0e21\u0e48\u0e21\u0e35\u0e02\u0e49\u0e2d\u0e1c\u0e34\u0e14 (\u0e16\u0e39\u0e01\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14)" : wrongList.map(function(w) { return w.id + ":" + w.comp; }).join(" | ");
+
+    u7SendToSheets({
+      timestamp: new Date().toISOString(),
+      studentId: state.sid,
+      fullName: state.fullName,
+      lesson: LESSON,
+      testType: stage,
+      score: score,
+      total: 20,
+      percentage: pct,
+      attempt: p.attempts[stage],
+      durationSec: duration,
+      device: u7DeviceType(),
+      wrongTopics: wrongTopicsStr,
+      rawAnswersJson: JSON.stringify(rawLog)
+    });
+
+    state.quizActive = false;
+    state.quizSubmitted = true;
+    state.quizLastResult = {
+      stage: stage,
+      score: score,
+      pct: pct,
+      duration: duration,
+      attempt: p.attempts[stage],
+      compStats: compStats,
+      wrongList: wrongList,
+      preScore: p.preScore
+    };
+    renderGateNav();
+    renderQuizResultScreen();
+  }
+
+  function renderQuizResultScreen() {
+    var main = document.getElementById("u7MainView");
+    var r = state.quizLastResult;
+    var stage = r.stage;
+    var dashHtml = "<h4>\ud83d\udcca \u0e41\u0e1c\u0e07\u0e27\u0e34\u0e40\u0e04\u0e23\u0e32\u0e30\u0e2b\u0e4c\u0e2a\u0e21\u0e23\u0e23\u0e16\u0e19\u0e30\u0e23\u0e32\u0e22\u0e14\u0e49\u0e32\u0e19 (Competency Dashboard)</h4>";
+    for (var cName in r.compStats) {
+      var st = r.compStats[cName];
+      var cPct = Math.round((st.ok / st.total) * 100);
+      dashHtml += "<div style='margin-bottom:8px;'><strong>" + u7Esc(cName) + ":</strong> " + st.ok + "/" + st.total + " (" + cPct + "%)" +
+        "<div class='u7-dash-bar'><div class='u7-dash-fill' style='width:" + cPct + "%;'></div></div></div>";
+    }
+
+    var deltaHtml = "";
+    if (stage === "Post-test") {
+      var diffScore = r.score - r.preScore;
+      var sign = diffScore >= 0 ? "+" : "";
+      deltaHtml = "<div class='u7-encourage-box'><h4>\ud83d\udcc8 \u0e1c\u0e25\u0e01\u0e32\u0e23\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49 (Learning Gain)</h4>" +
+        "<p><strong>Pre-test:</strong> " + r.preScore + "/20 \u27a1 <strong>Post-test:</strong> " + r.score + "/20 (\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e02\u0e36\u0e49\u0e19 <strong>" + sign + diffScore + " \u0e04\u0e30\u0e41\u0e19\u0e19</strong>)</p></div>";
+    }
+
+    var wrongHtml = "";
+    if (stage === "Pre-test") {
+      wrongHtml = "<div class='u7-encourage-box'><strong>\ud83d\udca1 \u0e04\u0e33\u0e41\u0e19\u0e30\u0e19\u0e33\u0e2b\u0e25\u0e31\u0e07\u0e17\u0e33 Pre-test:</strong> \u0e23\u0e30\u0e1a\u0e1a\u0e44\u0e14\u0e49\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e04\u0e30\u0e41\u0e19\u0e19\u0e1e\u0e37\u0e49\u0e19\u0e10\u0e32\u0e19\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22\u0e41\u0e25\u0e49\u0e27 (\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e41\u0e2a\u0e14\u0e07\u0e40\u0e09\u0e25\u0e22\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e2b\u0e49\u0e04\u0e38\u0e13\u0e04\u0e49\u0e19\u0e2b\u0e32\u0e04\u0e33\u0e15\u0e2d\u0e1a\u0e43\u0e19\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19\u0e14\u0e49\u0e27\u0e22\u0e15\u0e19\u0e40\u0e2d\u0e07) \u0e01\u0e23\u0e38\u0e13\u0e32\u0e40\u0e02\u0e49\u0e32\u0e2a\u0e39\u0e48\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19 20 \u0e2b\u0e19\u0e49\u0e32\u0e44\u0e14\u0e49\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a</div>";
+    } else if (r.wrongList.length > 0) {
+      wrongHtml = "<h4>\ud83d\udcd1 \u0e40\u0e09\u0e25\u0e22\u0e02\u0e49\u0e2d\u0e17\u0e35\u0e48\u0e1c\u0e34\u0e14\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e04\u0e33\u0e2d\u0e18\u0e34\u0e1a\u0e32\u0e22\u0e40\u0e2b\u0e15\u0e38\u0e1c\u0e25 (" + u7Esc(stage) + "):</h4><ul>";
+      for (var i = 0; i < r.wrongList.length; i++) {
+        var w = r.wrongList[i];
+        wrongHtml += "<li style='margin-bottom:8px;'><strong>" + u7Esc(w.id) + "</strong> " + u7Esc(w.title) +
+          "<br/><span style='color:#b91c1c;'>\u0e04\u0e33\u0e15\u0e2d\u0e1a\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13: " + u7Esc(w.userAns) + "</span> | <span style='color:#15803d;'>\u0e40\u0e09\u0e25\u0e22: " + u7Esc(w.correctAns) + "</span>" +
+          "<br/><em>\u0e40\u0e2b\u0e15\u0e38\u0e1c\u0e25: " + u7Esc(w.exp) + "</em></li>";
+      }
+      wrongHtml += "</ul>";
+    } else {
+      wrongHtml = "<p style='color:#15803d;font-weight:700;'>\ud83c\udf89 \u0e22\u0e2d\u0e14\u0e40\u0e22\u0e35\u0e48\u0e22\u0e21\u0e21\u0e32\u0e01! \u0e04\u0e38\u0e13\u0e15\u0e2d\u0e1a\u0e16\u0e39\u0e01\u0e17\u0e38\u0e01\u0e02\u0e49\u0e2d 20/20 \u0e40\u0e15\u0e47\u0e21</p>";
+    }
+
+    var nextActions = "<div style='display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;'>";
+    if (stage === "Pre-test") {
+      nextActions += "<button type='button' class='u7-btn u7-btn-primary' onclick='window.u7SwitchStage(\"Self-study\")'>\ud83d\udcd6 \u0e40\u0e23\u0e34\u0e48\u0e21\u0e40\u0e23\u0e35\u0e22\u0e19\u0e14\u0e49\u0e27\u0e22\u0e15\u0e19\u0e40\u0e2d\u0e07 (Self-study 20 \u0e2b\u0e19\u0e49\u0e32)</button>";
+    } else if (stage === "Practice") {
+      nextActions += "<button type='button' class='u7-btn u7-btn-secondary' onclick='window.u7RetryQuiz()'>\ud83d\udd04 \u0e1d\u0e36\u0e01\u0e17\u0e33 Practice \u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07</button>";
+      nextActions += "<button type='button' class='u7-btn u7-btn-accent' onclick='window.u7SwitchStage(\"Post-test\")'>\ud83d\udcdd \u0e44\u0e1b\u0e17\u0e33 Post-test</button>";
+    } else if (stage === "Post-test") {
+      nextActions += "<button type='button' class='u7-btn u7-btn-secondary' onclick='window.u7RetryQuiz()'>\ud83d\udd04 \u0e2a\u0e2d\u0e1a Post-test \u0e43\u0e2b\u0e21\u0e48 (\u0e15\u0e49\u0e2d\u0e07\u0e43\u0e2b\u0e49\u0e04\u0e23\u0e39\u0e43\u0e2a\u0e48\u0e23\u0e2b\u0e31\u0e2a)</button>";
+    }
+    nextActions += "<button type='button' class='u7-btn u7-btn-outline' id='u7BtnDownloadDoc'>\ud83d\udcc4 \u0e14\u0e32\u0e27\u0e19\u0e4c\u0e42\u0e2b\u0e25\u0e14\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e1c\u0e25\u0e04\u0e30\u0e41\u0e19\u0e19 (.doc)</button></div>";
+
+    main.innerHTML = "<div class='u7-card'>" +
+      "<h3>\ud83c\udfc6 \u0e2a\u0e23\u0e38\u0e1b\u0e1c\u0e25\u0e01\u0e32\u0e23\u0e17\u0e14\u0e2a\u0e2d\u0e1a: " + u7Esc(stage) + "</h3>" +
+      "<p><strong>\u0e1c\u0e39\u0e49\u0e2a\u0e2d\u0e1a:</strong> " + u7Esc(state.fullName) + " (" + u7Esc(state.sid) + ") | <strong>\u0e04\u0e23\u0e31\u0e49\u0e07\u0e17\u0e35\u0e48:</strong> " + r.attempt + " | <strong>\u0e40\u0e27\u0e25\u0e32\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49:</strong> " + r.duration + " \u0e27\u0e34\u0e19\u0e32\u0e17\u0e35</p>" +
+      "<p style='font-size:1.25rem;font-weight:700;color:#0f766e;'>\u0e04\u0e30\u0e41\u0e19\u0e19\u0e23\u0e27\u0e21: " + r.score + " / 20 (" + r.pct + "%)</p>" +
+      deltaHtml + dashHtml + "<hr/>" + wrongHtml + nextActions + "</div>";
+
+    var btnDl = document.getElementById("u7BtnDownloadDoc");
+    if (btnDl) {
+      btnDl.onclick = function() {
+        var docContent = "<h2>\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e1c\u0e25\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19: " + u7Esc(LESSON) + "</h2>" +
+          "<p><strong>\u0e1b\u0e23\u0e30\u0e40\u0e20\u0e17\u0e01\u0e32\u0e23\u0e17\u0e14\u0e2a\u0e2d\u0e1a:</strong> " + u7Esc(stage) + " | <strong>\u0e04\u0e23\u0e31\u0e49\u0e07\u0e17\u0e35\u0e48:</strong> " + r.attempt + "</p>" +
+          "<p><strong>\u0e0a\u0e37\u0e48\u0e2d-\u0e19\u0e32\u0e21\u0e2a\u0e01\u0e38\u0e25:</strong> " + u7Esc(state.fullName) + " | <strong>\u0e23\u0e2b\u0e31\u0e2a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32:</strong> " + u7Esc(state.sid) + "</p>" +
+          "<p><strong>\u0e04\u0e30\u0e41\u0e19\u0e19\u0e17\u0e35\u0e48\u0e44\u0e14\u0e49:</strong> " + r.score + " / 20 (" + r.pct + "%) | <strong>\u0e40\u0e27\u0e25\u0e32\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49:</strong> " + r.duration + " \u0e27\u0e34\u0e19\u0e32\u0e17\u0e35</p>";
+
+        if (stage === "Post-test") {
+          var diffScoreDoc = r.score - r.preScore;
+          var signDoc = diffScoreDoc >= 0 ? "+" : "";
+          docContent += "<p><strong>\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49 (Learning Gain):</strong> Pre-test " + r.preScore + "/20 &rarr; Post-test " + r.score + "/20 (" + signDoc + diffScoreDoc + " \u0e04\u0e30\u0e41\u0e19\u0e19)</p>";
+        }
+
+        docContent += "<h3>\u0e1c\u0e25\u0e27\u0e34\u0e40\u0e04\u0e23\u0e32\u0e30\u0e2b\u0e4c\u0e2a\u0e21\u0e23\u0e23\u0e16\u0e19\u0e30\u0e23\u0e32\u0e22\u0e14\u0e49\u0e32\u0e19</h3><ul>";
+        for (var cName in r.compStats) {
+          var st = r.compStats[cName];
+          var cPct = Math.round((st.ok / st.total) * 100);
+          docContent += "<li><strong>" + u7Esc(cName) + ":</strong> " + st.ok + "/" + st.total + " (" + cPct + "%)</li>";
+        }
+        docContent += "</ul><hr/>";
+
+        if (stage !== "Pre-test") {
+          if (r.wrongList.length > 0) {
+            docContent += "<h3>\u0e40\u0e09\u0e25\u0e22\u0e02\u0e49\u0e2d\u0e17\u0e35\u0e48\u0e1c\u0e34\u0e14\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e04\u0e33\u0e2d\u0e18\u0e34\u0e1a\u0e32\u0e22\u0e40\u0e2b\u0e15\u0e38\u0e1c\u0e25 (" + u7Esc(stage) + "):</h3><ul>";
+            for (var k = 0; k < r.wrongList.length; k++) {
+              var wk = r.wrongList[k];
+              docContent += "<li style='margin-bottom:10px;'>" +
+                "<strong>" + u7Esc(wk.id) + " " + u7Esc(wk.title) + "</strong><br/>" +
+                "<span style='color:#b91c1c;'>\u0e04\u0e33\u0e15\u0e2d\u0e1a\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13: " + u7Esc(wk.userAns) + "</span> | " +
+                "<span style='color:#15803d;'>\u0e40\u0e09\u0e25\u0e22: " + u7Esc(wk.correctAns) + "</span><br/>" +
+                "<em>\u0e40\u0e2b\u0e15\u0e38\u0e1c\u0e25: " + u7Esc(wk.exp) + "</em>" +
+                "</li>";
+            }
+            docContent += "</ul>";
+          } else {
+            docContent += "<p style='color:#15803d;font-weight:700;'>\u0e15\u0e2d\u0e1a\u0e16\u0e39\u0e01\u0e17\u0e38\u0e01\u0e02\u0e49\u0e2d 20/20 \u0e40\u0e15\u0e47\u0e21 \u0e44\u0e21\u0e48\u0e21\u0e35\u0e02\u0e49\u0e2d\u0e1c\u0e34\u0e14</p>";
+          }
+        }
+        u7DownloadReport("Unit7_" + stage + "_" + state.sid, docContent);
+      };
+    }
+  }
+
+  function bindIdentityForm(targetStage) {
+    var btn = document.getElementById("u7BtnStartStage");
+    if (!btn) return;
+    btn.onclick = function() {
+      var sVal = (document.getElementById("u7InpSid").value || "").trim();
+      var nVal = (document.getElementById("u7InpName").value || "").trim();
+      var errEl = document.getElementById("u7FormErr");
+      if (!sVal || !nVal) {
+        errEl.textContent = "\u0e01\u0e23\u0e38\u0e13\u0e32\u0e01\u0e23\u0e2d\u0e01\u0e23\u0e2b\u0e31\u0e2a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e41\u0e25\u0e30\u0e0a\u0e37\u0e48\u0e2d-\u0e19\u0e32\u0e21\u0e2a\u0e01\u0e38\u0e25\u0e43\u0e2b\u0e49\u0e04\u0e23\u0e1a\u0e16\u0e49\u0e27\u0e19";
+        return;
+      }
+      state.sid = sVal;
+      state.fullName = nVal;
+      var curP = u7GetProgress(sVal);
+      u7SaveProgress(sVal, nVal, curP);
+      renderGateNav();
+      if (targetStage === "Self-study") {
+        u7StartStudyTimer(sVal);
+        renderStudyView();
+      } else {
+        renderQuizView();
+      }
+    };
+  }
+
+  window.U7_DATA = {
+    D1: DIALOGUE_1.malay,
+    D2: DIALOGUE_2.malay,
+    R1: READING_1.malay,
+    R2: READING_2.malay
+  };
+
+  window.u7PlayText = function(txt) {
+    runClip(txt);
+  };
+
+  window.u7StopAudio = function() {
+    stopSpeak();
+  };
+
+  window.u7SetTtsVol = function(v) {
+    state.ttsVol = parseFloat(v) || 1.0;
+  };
+
+  window.u7SpeakAllSlice = function(startIdx, endIdx) {
+    var slice = VOCAB_30.slice(startIdx, endIdx).map(function(x) { return x.m; });
+    speakWordList(slice);
+  };
+
+  window.u7SpeakPhraseSlice = function(startIdx, endIdx) {
+    var slice = PHRASES_8.slice(startIdx, endIdx).map(function(x) { return x.m; });
+    speakWordList(slice);
+  };
+
+  window.u7GoPage = function(pageNum) {
+    stopSpeak();
+    if (pageNum < 1) pageNum = 1;
+    if (pageNum > 20) pageNum = 20;
+    state.currentPage = pageNum;
+    renderStudyView();
+    var topEl = document.getElementById("u7TopMenu");
+    if (topEl) topEl.scrollIntoView({ behavior: "smooth" });
+  };
+
+  window.u7SwitchStage = function(stageName) {
+    stopSpeak();
+    state.activeStage = stageName;
+    state.quizActive = false;
+    state.quizSubmitted = false;
+    renderGateNav();
+    if (stageName === "Self-study") {
+      if (state.sid) u7StartStudyTimer(state.sid);
+      renderStudyView();
+    } else {
+      u7StopStudyTimer();
+      renderQuizView();
+    }
+  };
+
+  window.u7SelectOpt = function(optIdx) {
+    var q = state.quizQuestions[state.quizIndex];
+    if (state.activeStage === "Practice" && state.quizAnswers[state.quizIndex] !== undefined) {
+      return;
+    }
+    var chosen = q.options[optIdx];
+    state.quizAnswers[state.quizIndex] = chosen;
+    if (chosen === q.correctAns) {
+      state.streak++;
+      state.coins += 10;
+      if (state.streak >= 2 && state.difficultyTier < 3) state.difficultyTier++;
+    } else {
+      state.streak = 0;
+      if (state.hearts > 0) state.hearts--;
+      if (state.difficultyTier > 1) state.difficultyTier--;
+    }
+    renderQuizView();
+  };
+
+  window.u7NavQuiz = function(delta) {
+    stopSpeak();
+    var next = state.quizIndex + delta;
+    if (next >= 0 && next < 20) {
+      state.quizIndex = next;
+      renderQuizView();
+    }
+  };
+
+  window.u7RetryQuiz = function() {
+    state.quizActive = false;
+    state.quizSubmitted = false;
+    renderQuizView();
+  };
+
+  var bgmAudio = document.getElementById("u7BgmAudio");
+  var bgmBtn = document.getElementById("u7BgmToggle");
+  var bgmVol = document.getElementById("u7BgmVol");
+  if (bgmAudio && bgmBtn && bgmVol) {
+    bgmAudio.volume = 0.3;
+    bgmBtn.onclick = function() {
+      if (bgmAudio.paused) {
+        bgmAudio.play().then(function() {
+          bgmBtn.textContent = "\u23f8 \u0e1b\u0e34\u0e14\u0e40\u0e1e\u0e25\u0e07";
+        }).catch(function() {});
+      } else {
+        bgmAudio.pause();
+        bgmBtn.textContent = "\u25b6 \u0e40\u0e1b\u0e34\u0e14\u0e40\u0e1e\u0e25\u0e07";
+      }
+    };
+    bgmVol.oninput = function() {
+      bgmAudio.volume = parseFloat(this.value) || 0;
+    };
+  }
+
+  document.getElementById("u7BtnSwitchStudy").onclick = function() {
+    window.u7SwitchStage("Self-study");
+  };
+  document.getElementById("u7BtnSwitchQuiz").onclick = function() {
+    var p = u7GetProgress(state.sid);
+    if (!p.preDone) window.u7SwitchStage("Pre-test");
+    else if (!p.postUnlocked) window.u7SwitchStage("Practice");
+    else window.u7SwitchStage("Post-test");
+  };
+
+  var initUser = u7GetLastUser();
+  if (initUser.id) {
+    state.sid = initUser.id;
+    state.fullName = initUser.name || "";
+  }
+  renderGateNav();
+  renderQuizView();
+})();
+/*]]>*/
+</script>
+</div>
